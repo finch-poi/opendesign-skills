@@ -1,0 +1,21 @@
+{
+  "name": "@opensig/opendesign-token",
+  "version": "1.0.0",
+  "type": "module",
+  "files": ["themes", "tokens"],
+  "scripts": {
+    "build:a": "open-scripts gen:token --config ./configs/ascend.token.config.ts",
+    "build:k": "open-scripts gen:token --config ./configs/kunpeng.token.config.ts",
+    "build:e": "open-scripts gen:token --config ./configs/openEuler.token.config.ts",
+    "build:g": "open-scripts gen:token --config ./configs/openGauss.token.config.ts",
+    "build:u": "open-scripts gen:token --config ./configs/openUbmc.token.config.ts",
+    "build:m": "open-scripts gen:token --config ./configs/mindspore.token.config.ts",
+    "build:all": "pnpm build:a && pnpm build:k && pnpm build:e && pnpm build:g && pnpm build:u && pnpm build:m"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@opensig/open-scripts": "1.0.0",
+    "@types/node": "^22.13.1"
+  }
+}
