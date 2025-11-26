@@ -11,7 +11,8 @@
     "build:g": "open-scripts gen:token --config ./configs/openGauss.token.config.ts",
     "build:u": "open-scripts gen:token --config ./configs/openUbmc.token.config.ts",
     "build:m": "open-scripts gen:token --config ./configs/mindspore.token.config.ts",
-    "build:all": "pnpm build:a && pnpm build:k && pnpm build:e && pnpm build:g && pnpm build:u && pnpm build:m"
+    "build:all": "pnpm build:a && pnpm build:k && pnpm build:e && pnpm build:g && pnpm build:u && pnpm build:m",
+    "release": "pnpm publish --registry https://registry.npmjs.org"
   },
   "dependencies": {
   },
