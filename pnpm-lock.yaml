@@ -9,11 +9,14 @@ importers:
   packages/opendesign-token:
     devDependencies:
       '@opensig/open-scripts':
-        specifier: 1.0.0
-        version: 1.0.0(@types/node@22.19.1)(rollup@4.53.3)(typescript@5.8.2)(vite@6.4.1(@types/node@22.19.1)(less@4.4.2)(sass-embedded@1.93.3)(sass@1.94.2)(terser@5.44.1))
+        specifier: ^1.0.2
+        version: 1.0.2(@types/node@22.19.1)(rollup@4.53.3)(typescript@5.8.2)(vite@6.4.1(@types/node@22.19.1)(less@4.4.2)(sass-embedded@1.93.3)(sass@1.94.2)(terser@5.44.1))
       '@types/node':
         specifier: ^22.13.1
         version: 22.19.1
+      typescript:
+        specifier: ^5.8.2
+        version: 5.8.2
 
   packages/test:
     dependencies:
@@ -262,8 +265,8 @@ packages:
   '@microsoft/tsdoc@0.16.0':
     resolution: {integrity: sha512-xgAyonlVVS+q7Vc7qLW0UrJU7rSFcETRWsqdXZtjzRU8dF+6CkozTK4V4y1LwOX7j8r/vHphjDeMeGI4tNGeGA==}
 
-  '@opensig/open-scripts@1.0.0':
-    resolution: {integrity: sha512-N8/MVl59/ICA85CcEaV2cq1Wd1NOlchiqw0wDdYhoH1caXCNNINlVU8g1ikl7gUO2eYMpBb2HXJBpxAZz5be+A==}
+  '@opensig/open-scripts@1.0.2':
+    resolution: {integrity: sha512-UNfYbVw63FuuqWoxyTvi7m1rj5ioIjgjYgtoAOuZZk+iDwqyBPqbaZ0a0+uKHREXHWdd+3mihANd4ahsw3qOzw==}
     hasBin: true
 
   '@parcel/watcher-android-arm64@2.5.1':
@@ -1574,7 +1577,7 @@ snapshots:
 
   '@microsoft/tsdoc@0.16.0': {}
 
-  '@opensig/open-scripts@1.0.0(@types/node@22.19.1)(rollup@4.53.3)(typescript@5.8.2)(vite@6.4.1(@types/node@22.19.1)(less@4.4.2)(sass-embedded@1.93.3)(sass@1.94.2)(terser@5.44.1))':
+  '@opensig/open-scripts@1.0.2(@types/node@22.19.1)(rollup@4.53.3)(typescript@5.8.2)(vite@6.4.1(@types/node@22.19.1)(less@4.4.2)(sass-embedded@1.93.3)(sass@1.94.2)(terser@5.44.1))':
     dependencies:
       '@rollup/plugin-terser': 0.4.4(rollup@4.53.3)
       '@vitejs/plugin-vue': 5.2.4(vite@6.4.1(@types/node@22.19.1)(less@4.4.2)(sass-embedded@1.93.3)(sass@1.94.2)(terser@5.44.1))(vue@3.5.25(typescript@5.8.2))

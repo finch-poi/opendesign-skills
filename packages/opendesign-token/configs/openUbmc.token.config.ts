@@ -3,16 +3,16 @@ module.exports = {
   output: '../themes/openUBMC',
   themeMap: [
     {
-      key: 'light',
+      valueKey: 'light',
       name: 'u.light',
     },
     {
-      key: 'dark',
+      valueKey: 'dark',
       name: 'u.dark',
     },
   ],
-  codeSnippetsFile: '../themes/openUBMC/u.token.code-snippets',
-  defaultTheme: '',
+  codeSnippetsFile: '../themes/openUBMC/openUBMC.token.code-snippets',
+  defaultTheme: 'light',
   tokenFile: ['../tokens/openubmc-token.json'],
 };
 

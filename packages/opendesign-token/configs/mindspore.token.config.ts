@@ -3,15 +3,15 @@ module.exports = {
   output: '../themes/mindspore',
   themeMap: [
     {
-      key: 'light',
+      valueKey: 'light',
       name: 'm.light',
     },
     {
-      key: 'dark',
+      valueKey: 'dark',
       name: 'm.dark',
     },
   ],
-  codeSnippetsFile: '../themes/mindspore/m.token.code-snippets',
-  defaultTheme: '',
+  codeSnippetsFile: '../themes/mindspore/mindspore.token.code-snippets',
+  defaultTheme: 'light',
   tokenFile: ['../tokens/mindspore-token.json'],
 };

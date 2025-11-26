@@ -1,6 +1,7 @@
 {
   "name": "@opensig/opendesign-token",
-  "version": "1.0.0",
+  "version": "0.0.1",
+  "description": "opendesign tokens",
   "type": "module",
   "files": ["themes", "tokens"],
   "scripts": {
@@ -15,7 +16,12 @@
   "dependencies": {
   },
   "devDependencies": {
-    "@opensig/open-scripts": "1.0.0",
+    "@opensig/open-scripts": "^1.0.2",
+    "typescript": "^5.8.2",
     "@types/node": "^22.13.1"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
 }

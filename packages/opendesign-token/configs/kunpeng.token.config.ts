@@ -3,15 +3,15 @@ module.exports = {
   output: '../themes/kunpeng',
   themeMap: [
     {
-      key: 'light',
+      valueKey: 'light',
       name: 'k.light',
     },
     {
-      key: 'dark',
+      valueKey: 'dark',
       name: 'k.dark',
     },
   ],
-  codeSnippetsFile: '../themes/kunpeng/k.token.code-snippets',
-  defaultTheme: '',
+  codeSnippetsFile: '../themes/kunpeng/kunpeng.token.code-snippets',
+  defaultTheme: 'light',
   tokenFile: ['../tokens/kunpeng-token.json'],
 };

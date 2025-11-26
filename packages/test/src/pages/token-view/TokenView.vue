@@ -10,16 +10,16 @@ import { normalizeTokens, getVars, getVarsByType } from './token';
 import { ref, computed } from 'vue';
 import { rgbToHex } from '../../shared/utils';
 
-document.title = 'Design Token -- Editor';
+document.title = 'opendesign Token';
 
 const themeList = [
-  { name: 'opendesign', token: OTokens },
+  // { name: 'opendesign', token: OTokens },
+  { name: 'openeuler', token: OpeneulerTokens },
+  { name: 'opengauss', token: OpenGaussTokens },
+  { name: 'mindspore', token: MindSporeTokens },
   { name: 'openubmc', token: OpenUBmcTokens },
   { name: 'ascend', token: AscendTokens },
   { name: 'kunpeng', token: KunpengTokens },
-  { name: 'mindspore', token: MindSporeTokens },
-  { name: 'openeuler', token: OpeneulerTokens },
-  { name: 'opengauss', token: OpenGaussTokens },
 ];
 
 const currentThemeIdx = ref(0);
@@ -114,7 +114,9 @@ const onThemeTypeClick = (idx: number) => {
       </symbol>
     </svg>
 
-    <div class="style-switch" @click="changeStyle">
+    
+    <div class="theme-switch">
+      <div class="style-switch" @click="changeStyle">
       <svg
         v-if="currentStyle === 'light'"
         version="1.1"
@@ -142,7 +144,6 @@ const onThemeTypeClick = (idx: number) => {
         ></path>
       </svg>
     </div>
-    <div class="theme-switch">
       <div
         v-for="(item, idx) in themeList"
         :key="item.name"
@@ -438,6 +439,7 @@ h2 {
   width: calc(100vw - 120px);
   overflow: auto;
   padding-left: 48px;
+  padding-right: 140px;
 }
 .token-section {
   padding-bottom: 24px;
@@ -598,30 +600,29 @@ h2 {
 
 .style-switch {
   cursor: pointer;
-  position: fixed;
-  top: 48px;
-  right: 160px;
-  padding: 24px;
-  background-color: rgba(0, 0, 0, 0.1);
+  padding: 8px;
+  text-align: center;
 }
 
 .theme-switch {
   position: fixed;
   top: 48px;
   right: 0;
-  padding: 24px;
-  background-color: rgba(0, 0, 0, 0.1);
+  padding: 12px 24px;
+  color: var(--o-color-info2);
+  background-color: var(--o-color-fill3);
 }
 .theme-item {
   cursor: pointer;
+  color: var(--o-color-info2);
   + .theme-item {
     margin-top: 8px;
   }
   &:hover {
-    color: blue;
+    color: var(--o-color-primary2);
   }
   &.is-active {
-    color: red;
+    color: var(--o-color-primary3);
     text-decoration: underline;
   }
 }

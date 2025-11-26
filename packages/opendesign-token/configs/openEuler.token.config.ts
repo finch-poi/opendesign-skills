@@ -3,15 +3,15 @@ module.exports = {
   output: '../themes/openEuler',
   themeMap: [
     {
-      key: 'light',
+      valueKey: 'light',
       name: 'e.light',
     },
     {
-      key: 'dark',
+      valueKey: 'dark',
       name: 'e.dark',
     },
   ],
-  codeSnippetsFile: '../themes/openEuler/e.token.code-snippets',
-  defaultTheme: '',
+  codeSnippetsFile: '../themes/openEuler/openEuler.token.code-snippets',
+  defaultTheme: 'light',
   tokenFile: ['../tokens/openeuler-token.json'],
 };

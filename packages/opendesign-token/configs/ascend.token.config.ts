@@ -3,15 +3,15 @@ module.exports = {
   output: '../themes/ascend',
   themeMap: [
     {
-      key: 'light',
+      valueKey: 'light',
       name: 'a.light',
     },
     {
-      key: 'dark',
+      valueKey: 'dark',
       name: 'a.dark',
     },
   ],
-  codeSnippetsFile: '../themes/ascend/a.token.code-snippets',
-  defaultTheme: '',
+  codeSnippetsFile: '../themes/ascend/ascend.token.code-snippets',
+  defaultTheme: 'light',
   tokenFile: ['../tokens/ascend-token.json'],
 };

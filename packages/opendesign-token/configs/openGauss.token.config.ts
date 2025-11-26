@@ -3,15 +3,15 @@ module.exports = {
   output: '../themes/openGauss',
   themeMap: [
     {
-      key: 'light',
+      valueKey: 'light',
       name: 'g.light',
     },
     {
-      key: 'dark',
+      valueKey: 'dark',
       name: 'g.dark',
     },
   ],
-  codeSnippetsFile: '../themes/openGauss/g.token.code-snippets',
-  defaultTheme: '',
+  codeSnippetsFile: '../themes/openGauss/openGauss.token.code-snippets',
+  defaultTheme: 'light',
   tokenFile: ['../tokens/opengauss-token.json'],
 };

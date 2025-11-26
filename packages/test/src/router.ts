@@ -8,7 +8,7 @@ export const routes = [
   {
     path: "/token-view",
     name: "token-view",
-    title: "Token",
+    title: "opendesign Token",
     component: () => import("./pages/token-view/TokenView.vue"),
   },
 ];
