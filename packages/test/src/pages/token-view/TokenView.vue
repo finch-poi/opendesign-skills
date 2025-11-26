@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import OTokens from '@opensig/opendesign-token/tokens/opendesign-token.json';
 import OpeneulerTokens from '@opensig/opendesign-token/tokens/openeuler-token.json';
 import OpenUBmcTokens from '@opensig/opendesign-token/tokens/openubmc-token.json';
 import OpenGaussTokens from '@opensig/opendesign-token/tokens/opengauss-token.json';
@@ -9,11 +8,13 @@ import MindSporeTokens from '@opensig/opendesign-token/tokens/mindspore-token.js
 import { normalizeTokens, getVars, getVarsByType } from './token';
 import { ref, computed } from 'vue';
 import { rgbToHex } from '../../shared/utils';
+import {useRouter, useRoute} from 'vue-router'
 
 document.title = 'opendesign Token';
 
+const router = useRouter();
+const route = useRoute();
 const themeList = [
-  // { name: 'opendesign', token: OTokens },
   { name: 'openeuler', token: OpeneulerTokens },
   { name: 'opengauss', token: OpenGaussTokens },
   { name: 'mindspore', token: MindSporeTokens },
@@ -22,7 +23,7 @@ const themeList = [
   { name: 'kunpeng', token: KunpengTokens },
 ];
 
-const currentThemeIdx = ref(0);
+const currentThemeIdx = ref<number>(Number(route.query.theme) || 0);
 
 const themeType = computed(() => themeList[currentThemeIdx.value].name);
 
@@ -32,10 +33,16 @@ const currentStyle = ref('light');
 
 const tokenList = computed(() => normalizeTokens(Tokens.value));
 
-const currentTypeIdx = ref(0);
+const currentTypeIdx = ref<number>(Number(route.query.type) || 0);
 const currentType = computed(() => tokenList.value[currentTypeIdx.value].type);
 const onNavClick = (idx: number) => {
   currentTypeIdx.value = idx;
+   router.push({
+    query: {
+      theme: currentThemeIdx.value,
+      type: idx
+    }
+  })
 };
 
 const vars = computed(() => getVars(Tokens.value, currentStyle.value));
@@ -91,6 +98,14 @@ const changeStyle = () => {
 
 const onThemeTypeClick = (idx: number) => {
   currentThemeIdx.value = idx;
+
+  router.push({
+    query: {
+      theme: idx,
+      type: currentTypeIdx.value
+    }
+  })
+  
 };
 </script>
 <template>
@@ -462,7 +477,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   margin-top: 8px;
-  align-items: flex-end;
+  align-items: flex-start;
   &.palette {
     justify-content: flex-start;
   }
@@ -575,7 +590,7 @@ h2 {
   width: 120px;
   height: 32px;
   margin: auto;
-  background-color: #eee;
+  background-color: #999;
 }
 
 @keyframes move {

@@ -1,3 +1,8 @@
+const paletteOrder = ['white', 'black', 'huaweired', 'brand','grey', 'red', 'orange', 'yellow','lime', 'green', 'cyan', 'blue', 'deepblue',  'purple', 'pink', 'rosyred'];
+const colorOrder = ['base', 'main', 'auxiliary', 'info','link','control',  'fill',  'primary', 'success', 'warning', 'danger', 'mask', 'shadow', ];
+const fontOrder = ['font_size', 'line_height'];
+const sizeOrder = ['control_size', 'icon_size', 'icon_size_control','radius', 'radius_control'];
+const animationOrder = ['duration', 'easing'];
 export function normalizeTokens(tokens: any) {
   const rlt: any = {};
 
@@ -19,9 +24,20 @@ export function normalizeTokens(tokens: any) {
     }
   });
 
-  const fontOrder = ['font_size', 'line_height'];
+  rlt.palette.value.sort(
+    (a:any, b:any) => paletteOrder.indexOf(a.catg) - paletteOrder.indexOf(b.catg)
+  )
+  rlt.color.value.sort(
+    (a: any, b: any) => colorOrder.indexOf(a.catg) - colorOrder.indexOf(b.catg)
+  )
   rlt.font.value.sort(
-    (a: string, b: string) => fontOrder.indexOf(a) - fontOrder.indexOf(b)
+    (a: any, b: any) => fontOrder.indexOf(a.catg) - fontOrder.indexOf(b.catg)
+  );
+  rlt.size.value.sort(
+    (a: any, b: any) => sizeOrder.indexOf(a.catg) - sizeOrder.indexOf(b.catg)
+  );
+  rlt.animation.value.sort(
+    (a: any, b: any) => animationOrder.indexOf(a.catg) - animationOrder.indexOf(b.catg)
   );
 
   const order = [
