@@ -37,3 +37,13 @@ import '@opensig/opendesign-token/themes/openEuler/e.dark.token.css';
 ## 许可
 
 opendesign 使用 [MIT license](https://opensource.org/licenses/MIT) 许可证书。
+
+
+## 变更日志
+
+
+### 0.0.2
+- 新增-o-color-main2渐变色变量，同时新增-o-color-main2-angle，可定制渐变方向
+
+### 0.0.1
+- 新增皮肤变量

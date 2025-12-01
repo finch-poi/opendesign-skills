@@ -1028,8 +1028,16 @@
         }
       },
       {
-        "key": "color-main2-start",
+        "key": "color-main2",
         "description": "渐变色",
+        "value": {
+          "light": "linear-gradient(var(--o-color-main2-angle), var(--o-color-main2-start), var(--o-color-main2-end))",
+          "dark": "linear-gradient(var(--o-color-main2-angle), var(--o-color-main2-start), var(--o-color-main2-end))"
+        }
+      },
+      {
+        "key": "color-main2-start",
+        "description": "渐变色-起始颜色",
         "value": {
           "light": "rgb(255, 153, 51)",
           "dark": "rgb(255, 153, 51)"
@@ -1037,10 +1045,18 @@
       },
       {
         "key": "color-main2-end",
-        "description": "渐变色",
+        "description": "渐变色-结束颜色",
         "value": {
           "light": "rgb(247, 77, 97)",
           "dark": "rgb(247, 77, 97)"
+        }
+      },
+      {
+        "key": "color-main2-angle",
+        "description": "渐变色-渐变角度",
+        "value": {
+          "light": "90deg",
+          "dark": "90deg"
         }
       }
     ]

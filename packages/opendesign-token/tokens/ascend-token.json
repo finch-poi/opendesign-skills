@@ -1028,8 +1028,16 @@
         }
       },
       {
-        "key": "color-main2-start",
+        "key": "color-main2",
         "description": "渐变色-极光色",
+        "value": {
+          "light": "linear-gradient(var(--o-color-main2-angle), var(--o-color-main2-start), var(--o-color-main2-end))",
+          "dark": "linear-gradient(var(--o-color-main2-angle), var(--o-color-main2-start), var(--o-color-main2-end))"
+        }
+      },
+      {
+        "key": "color-main2-start",
+        "description": "极光色-起始颜色",
         "value": {
           "light": "rgb(var(--o-deepblue-6))",
           "dark": "rgb(var(--o-deepblue-6))"
@@ -1037,10 +1045,18 @@
       },
       {
         "key": "color-main2-end",
-        "description": "渐变色-极光色",
+        "description": "极光色-结束颜色",
         "value": {
           "light": "rgb(var(--o-purple-6))",
           "dark": "rgb(var(--o-purple-6))"
+        }
+      },
+      {
+        "key": "color-main2-angle",
+        "description": "极光色-渐变角度",
+        "value": {
+          "light": "90deg",
+          "dark": "90deg"
         }
       }
     ]
