@@ -6,6 +6,8 @@ settings:
 
 importers:
 
+  .: {}
+
   packages/opendesign-token:
     devDependencies:
       '@opensig/open-scripts':
