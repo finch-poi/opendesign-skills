@@ -1,9 +1,9 @@
 {
   "name": "@opensig/opendesign-token",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "opendesign tokens",
   "type": "module",
-  "files": ["themes", "tokens"],
+  "files": ["themes", "tokens", "fonts"],
   "scripts": {
     "build:a": "open-scripts gen:token --config ./configs/ascend.token.config.ts",
     "build:k": "open-scripts gen:token --config ./configs/kunpeng.token.config.ts",
