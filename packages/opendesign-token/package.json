@@ -1,7 +1,7 @@
 {
   "name": "@opensig/opendesign-token",
-  "version": "0.0.4",
-  "description": "opendesign tokens",
+  "version": "0.0.5",
+  "description": "Theme tokens for opendesign design sistem",
   "type": "module",
   "files": ["themes", "tokens", "fonts", "code-snippets"],
   "scripts": {
@@ -24,5 +24,11 @@
   "publishConfig": {
     "access": "public"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "bugs": "https://gitee.com/openeuler/opendesign-token/issues",
+  "homepage": "",
+  "repository": {
+      "type": "git",
+      "url": "https://gitee.com/openeuler/opendesign-token"
+  }
 }
