@@ -1,6 +1,6 @@
 module.exports = {
   prefix: '--o-',
-  output: '../themes/openEuler',
+  output: '../themes/',
   themeMap: [
     {
       valueKey: 'light',
@@ -11,7 +11,8 @@ module.exports = {
       name: 'e.dark',
     },
   ],
-  codeSnippetsFile: '../themes/openEuler/openEuler.token.code-snippets',
+  codeSnippetsFile: '../code-snippets/e.token.code-snippets',
   defaultTheme: 'light',
+  defaultThemeName: 'e',
   tokenFile: ['../tokens/openeuler-token.json'],
 };
