@@ -1,6 +1,6 @@
 module.exports = {
   prefix: '--o-',
-  output: '../themes/mindspore',
+  output: '../themes/',
   themeMap: [
     {
       valueKey: 'light',
@@ -11,7 +11,8 @@ module.exports = {
       name: 'm.dark',
     },
   ],
-  codeSnippetsFile: '../themes/mindspore/mindspore.token.code-snippets',
+  codeSnippetsFile: '../code-snippets/m.token.code-snippets',
   defaultTheme: 'light',
+  defaultThemeName: 'm',
   tokenFile: ['../tokens/mindspore-token.json'],
 };

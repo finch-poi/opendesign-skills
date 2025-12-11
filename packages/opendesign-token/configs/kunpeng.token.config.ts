@@ -1,6 +1,6 @@
 module.exports = {
   prefix: '--o-',
-  output: '../themes/kunpeng',
+  output: '../themes/',
   themeMap: [
     {
       valueKey: 'light',
@@ -11,7 +11,8 @@ module.exports = {
       name: 'k.dark',
     },
   ],
-  codeSnippetsFile: '../themes/kunpeng/kunpeng.token.code-snippets',
+  codeSnippetsFile: '../code-snippets/k.token.code-snippets',
   defaultTheme: 'light',
+  defaultThemeName: 'k',
   tokenFile: ['../tokens/kunpeng-token.json'],
 };
