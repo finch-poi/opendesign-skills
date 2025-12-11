@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 themes
+code-snippets
 dist
 dist-ssr
 *.local

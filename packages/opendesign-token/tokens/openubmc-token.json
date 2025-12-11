@@ -1314,16 +1314,16 @@
         "key": "color-control2",
         "description": "悬浮，常用于边框",
         "value": {
-          "light": "rgb(var(--o-brand-6)",
-          "dark": "rgb(var(--o-brand-6)"
+          "light": "rgb(var(--o-brand-6))",
+          "dark": "rgb(var(--o-brand-6))"
         }
       },
       {
         "key": "color-control3",
         "description": "激活，常用于边框",
         "value": {
-          "light": "rgb(var(--o-brand-7)",
-          "dark": "rgb(var(--o-brand-7)"
+          "light": "rgb(var(--o-brand-7))",
+          "dark": "rgb(var(--o-brand-7))"
         }
       },
       {

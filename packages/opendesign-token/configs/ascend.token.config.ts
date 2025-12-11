@@ -1,6 +1,6 @@
 module.exports = {
   prefix: '--o-',
-  output: '../themes/ascend',
+  output: '../themes/',
   themeMap: [
     {
       valueKey: 'light',
@@ -11,7 +11,8 @@ module.exports = {
       name: 'a.dark',
     },
   ],
-  codeSnippetsFile: '../themes/ascend/ascend.token.code-snippets',
+  codeSnippetsFile: '../code-snippets/a.token.code-snippets',
   defaultTheme: 'light',
+  defaultThemeName: 'a',
   tokenFile: ['../tokens/ascend-token.json'],
 };

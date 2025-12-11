@@ -1,6 +1,6 @@
 module.exports = {
   prefix: '--o-',
-  output: '../themes/openGauss',
+  output: '../themes/',
   themeMap: [
     {
       valueKey: 'light',
@@ -11,7 +11,8 @@ module.exports = {
       name: 'g.dark',
     },
   ],
-  codeSnippetsFile: '../themes/openGauss/openGauss.token.code-snippets',
+  codeSnippetsFile: '../code-snippets/g.token.code-snippets',
   defaultTheme: 'light',
+  defaultThemeName: 'g',
   tokenFile: ['../tokens/opengauss-token.json'],
 };
