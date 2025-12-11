@@ -1,6 +1,6 @@
 {
   "name": "@opensig/opendesign-token",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Theme tokens for opendesign design sistem",
   "type": "module",
   "files": ["themes", "tokens", "fonts", "code-snippets"],
