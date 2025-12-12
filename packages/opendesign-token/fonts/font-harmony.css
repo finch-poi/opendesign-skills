@@ -17,6 +17,6 @@
 }
 
 body {
-  font-family: 'HarmonyHeiTi';
-  font-weight: 400;
+  font-family: var(--o-font_family);
+  font-weight: var(--o-font_weight-regular);
 }
