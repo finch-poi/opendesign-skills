@@ -1062,7 +1062,8 @@
     ]
   },
   "auxiliary": {
-    "name": "辅助色(通常用于tag)",
+    "name": "辅助色",
+    "description": "通常用于tag",
     "type": "color",
     "typeName": "颜色",
     "value": [
@@ -2199,6 +2200,56 @@
         "value": {
           "light": "18px",
           "dark": "18px"
+        }
+      }
+    ]
+  },
+  "font_weight": {
+    "name": "字重",
+    "type": "font",
+    "typeName": "字体",
+    "value": [
+      {
+        "key": "font_weight-regular",
+        "name": "常规",
+        "description": "常规自重",
+        "value": {
+          "light": "400",
+          "dark": "400"
+        }
+      },
+      {
+        "key": "font_weight-bold",
+        "name": "加粗",
+        "description": "常规自重",
+        "value": {
+          "light": "600",
+          "dark": "600"
+        }
+      }
+    ]
+  },
+  "font_family": {
+    "name": "字体",
+    "type": "font",
+    "typeName": "字体",
+    "value": [
+      {
+        "key": "font_family",
+        "name": "常规字体",
+        "description": "常规字体",
+        "value": {
+          "light": "HarmonyHeiTi, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif",
+          "dark": "HarmonyHeiTi, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif"
+        }
+      },
+      {
+        "key": "font_family-code",
+        "name": "代码字体",
+        "description": "代码字体",
+        "value": {
+          "light": "SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace",
+          "dark": "SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace"
         }
       }
     ]

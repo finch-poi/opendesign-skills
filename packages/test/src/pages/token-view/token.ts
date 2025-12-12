@@ -1,6 +1,6 @@
 const paletteOrder = ['white', 'black', 'huaweired', 'brand','grey', 'red', 'orange', 'yellow','lime', 'green', 'cyan', 'blue', 'deepblue',  'purple', 'pink', 'rosyred'];
 const colorOrder = ['base', 'main', 'auxiliary', 'info','link','control',  'fill',  'primary', 'success', 'warning', 'danger', 'mask', 'shadow', ];
-const fontOrder = ['font_size', 'line_height'];
+const fontOrder = ['font_size', 'line_height', 'font_weight', 'font_family'];
 const sizeOrder = ['control_size', 'icon_size', 'icon_size_control','radius', 'radius_control'];
 const animationOrder = ['duration', 'easing'];
 export function normalizeTokens(tokens: any) {

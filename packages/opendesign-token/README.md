@@ -53,6 +53,10 @@ opendesign 使用 [MIT license](https://opensource.org/licenses/MIT) 许可证�
 
 ## 变更日志
 
+### 0.0.7
+
+- 新增字体、字重变量
+
 ### 0.0.3
 
 - 新增鸿蒙字体定义
