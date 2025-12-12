@@ -4,6 +4,9 @@ import { routes } from "./router";
 
 <template>
   <header>
+    <div class="log">
+      <img src="./assets/opendesign-logo-light.png" alt="">
+    </div>
     <nav>
       <div v-for="item in routes" class="nav-item">
         <router-link :to="item.path" class="link">{{ item.title }}</router-link>
@@ -21,7 +24,14 @@ header {
   height: 48px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+}
+.log {
+  padding: 0 20px;
+  img {
+    max-height: 100%;
+    vertical-align: top;
+  }
 }
 nav {
   display: flex;
