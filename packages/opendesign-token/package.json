@@ -17,7 +17,7 @@
   "dependencies": {
   },
   "devDependencies": {
-    "@opensig/open-scripts": "1.0.3",
+    "@opensig/open-scripts": "1.0.4",
     "typescript": "^5.8.2",
     "@types/node": "^22.13.1"
   },
