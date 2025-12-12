@@ -1,10 +1,7 @@
-<h1 align="center">opendesign Token</h1>
 <p align="center">opendesign 设计系统变量Token</p>
-<p align="center"><b>已包含多套社区Token</b></p>
+<p align="center"><b>已包含多套皮肤Token</b></p>
 
 ## 安装
-
-### npm
 
 使用 npm/pnpm 安装。
 
@@ -17,21 +14,21 @@ pnpm add @opensig/opendesign-token
 
 ```
 
-## 使用
+## 调用皮肤变量
 
-### 选择一套皮肤，引入对应 token 文件
+- 选择一套皮肤，引入对应 token 文件
 
 ```js
-import '@opensig/opendesign-token/themes/openEuler/default.token.css';
+import '@opensig/opendesign-token/themes/e.token.css';
 ```
 
-### 如果需要使用深色、浅色皮肤，或深浅模式切换，可导入对应 token 文件。 并通过 在根容器（一般为根 html 或 body）添加`data-o-theme="[light|x-dark]"`属性 控制
+- 如果需要使用深色、浅色皮肤，或深浅模式切换，可导入对应 token 文件。 并通过 在根容器（一般为根 html 或 body）添加`data-o-theme="[light|x-dark]"`属性 控制
 
 ```js
 // 浅色皮肤 data-o-theme=“e.light”
-import "@opensig/opendesign-token/themes/openEuler/e.light.token.css";
+import "@opensig/opendesign-token/themes/e.light.token.css";
 // 深色皮肤 data-o-theme=“e.dark
-import "@opensig/opendesign-token/themes/openEuler/e.dark.token.css";
+import "@opensig/opendesign-token/themes/e.dark.token.css";
 ```
 `data-o-theme`取值如下：
 | 皮肤      | 浅色    | 深色   |
@@ -43,7 +40,7 @@ import "@opensig/opendesign-token/themes/openEuler/e.dark.token.css";
 | openUBMC  | u-light | u-dark |
 | openGauss | u-light | u-dark |
 
-### 使用鸿蒙字体
+## 调用鸿蒙字体
 opendesign设计系统字体默认为鸿蒙字体，支持400、600字重，可以引入对应字体文件
 
 ```js

@@ -1,7 +1,7 @@
 {
   "name": "@opensig/opendesign-token",
-  "version": "0.0.4",
-  "description": "opendesign tokens",
+  "version": "0.0.6",
+  "description": "Theme tokens for opendesign design sistem",
   "type": "module",
   "files": ["themes", "tokens", "fonts", "code-snippets"],
   "scripts": {
@@ -17,12 +17,18 @@
   "dependencies": {
   },
   "devDependencies": {
-    "@opensig/open-scripts": "1.0.3",
+    "@opensig/open-scripts": "1.0.4",
     "typescript": "^5.8.2",
     "@types/node": "^22.13.1"
   },
   "publishConfig": {
     "access": "public"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "bugs": "https://gitee.com/openeuler/opendesign-token/issues",
+  "homepage": "",
+  "repository": {
+      "type": "git",
+      "url": "https://gitee.com/openeuler/opendesign-token"
+  }
 }
