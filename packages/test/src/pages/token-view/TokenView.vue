@@ -201,6 +201,7 @@ const onThemeTypeClick = (idx: number) => {
                 <div class="token-catg-name">
                   {{ catg.name }}<span>{{ catg.catg }}</span>
                 </div>
+                <div class="token-catg-desc" v-if="catg.description">{{ catg.description }}</div>
                 <div class="token-vars" :class="[item.type, catg.catg]">
                   <div
                     class="token-item"
@@ -473,6 +474,11 @@ h2 {
     margin-left: 8px;
   }
 }
+.token-catg-desc {
+  font-size: 14px;
+  color: #666;
+  margin-top: 8px;
+}
 .token-vars {
   display: flex;
   flex-wrap: wrap;
@@ -564,6 +570,7 @@ h2 {
   margin-top: 8px;
   color: var(--c3);
   font-size: 12px;
+  max-width: 300px;
 }
 .token-name {
   margin-top: 8px;

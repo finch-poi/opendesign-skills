@@ -1125,7 +1125,8 @@
     ]
   },
   "auxiliary": {
-    "name": "辅助色(通常用于tag)",
+    "name": "辅助色",
+    "description": "通常用于tag",
     "type": "color",
     "typeName": "颜色",
     "value": [
