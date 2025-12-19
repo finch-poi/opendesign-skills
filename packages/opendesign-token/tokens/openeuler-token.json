@@ -1083,7 +1083,7 @@
     "typeName": "颜色",
     "value": [
       {
-        "key": "color-mian1",
+        "key": "color-main1",
         "description": "主色",
         "value": {
           "light": "rgb(var(--o-brand-6))",
