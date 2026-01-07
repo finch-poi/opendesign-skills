@@ -1,17 +1,17 @@
 @font-face {
-  font-family: "HarmonyHeiTi";
+  font-family: "HarmonyOS";
   font-weight: 400;
   font-display: swap;
-  src: local("HarmonyHeiTi"),
+  src: local("HarmonyOS Sans SC"),
     url("./HarmonyOS_SansSC_Regular.G8lTtnzd.woff2") format("woff2"),
     url("./HarmonyOS_SansSC_Regular.l1AG3WdP.woff") format("woff");
 }
 
 @font-face {
-  font-family: "HarmonyHeiTi";
+  font-family: "HarmonyOS";
   font-weight: 600;
   font-display: swap;
-  src: local("HarmonyHeiTi SemiBold"),
+  src: local("HarmonyOS Sans SC SemiBold"),
     url("./HarmonyOS_SansSC_Semibold.GDsNNQQa.woff2") format("woff2"),
     url("./HarmonyOS_SansSC_Semibold.qXVUVeHl.woff") format("woff");
 }

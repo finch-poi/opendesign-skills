@@ -44,7 +44,7 @@ import "@opensig/opendesign-token/themes/e.dark.token.css";
 opendesign设计系统字体默认为鸿蒙字体，支持400、600字重，可以引入对应字体文件
 
 ```js
-import '@opensig/opendesign-token/fonts/font-harmony.css';
+import '@opensig/opendesign-token/fonts/css';
 ```
 
 ## 许可

@@ -2239,8 +2239,8 @@
         "name": "常规字体",
         "description": "常规字体",
         "value": {
-          "light": "HarmonyHeiTi, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif",
-          "dark": "HarmonyHeiTi, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif"
+          "light": "HarmonyOS, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif",
+          "dark": "HarmonyOS, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif"
         }
       },
       {
