@@ -44,7 +44,7 @@ import "@opensig/opendesign-token/themes/e.dark.token.css";
 opendesign设计系统字体默认为鸿蒙字体，支持400、600字重，可以引入对应字体文件
 
 ```js
-import '@opensig/opendesign-token/fonts/font-harmony.css';
+import '@opensig/opendesign-token/fonts/css';
 ```
 
 ## 许可
@@ -52,6 +52,10 @@ import '@opensig/opendesign-token/fonts/font-harmony.css';
 opendesign 使用 [MIT license](https://opensource.org/licenses/MIT) 许可证书。
 
 ## 变更日志
+
+### 0.0.8
+
+- fix：修复openeuler皮肤变量命名拼写错误：`o-color-mian1` -> `o-color-main1`
 
 ### 0.0.7
 
