@@ -3,8 +3,8 @@
   font-weight: 400;
   font-display: swap;
   src: local("HarmonyHeiTi"),
-    url("./harmony/Harmony-Regular.pknktsbr.woff2") format("woff2"),
-    url("./harmony/Harmony-Regular.CxGEMmP0.woff") format("woff");
+    url("./HarmonyOS_SansSC_Regular.G8lTtnzd.woff2") format("woff2"),
+    url("./HarmonyOS_SansSC_Regular.l1AG3WdP.woff") format("woff");
 }
 
 @font-face {
@@ -12,8 +12,8 @@
   font-weight: 600;
   font-display: swap;
   src: local("HarmonyHeiTi SemiBold"),
-    url("./harmony/Harmony-SemiBold.i_eDi0Fd.woff2") format("woff2"),
-    url("./harmony/Harmony-SemiBold.7A4PK6R-.woff") format("woff");
+    url("./HarmonyOS_SansSC_Semibold.GDsNNQQa.woff2") format("woff2"),
+    url("./HarmonyOS_SansSC_Semibold.qXVUVeHl.woff") format("woff");
 }
 
 body {
