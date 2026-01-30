@@ -1355,7 +1355,7 @@
         "key": "color-control2-light",
         "description": "悬浮-浅，常用于背景",
         "value": {
-          "light": "rgb(var(--o-grey-3))",
+          "light": "rgb(var(--o-brand-1))",
           "dark": "rgb(var(--o-grey-5))"
         }
       },
@@ -1363,7 +1363,7 @@
         "key": "color-control3-light",
         "description": "激活-浅，常用于背景",
         "value": {
-          "light": "rgb(var(--o-grey-4))",
+          "light": "rgb(var(--o-brand-2))",
           "dark": "rgb(var(--o-grey-6))"
         }
       },
