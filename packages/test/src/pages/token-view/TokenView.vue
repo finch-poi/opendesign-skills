@@ -201,6 +201,7 @@ const onThemeTypeClick = (idx: number) => {
                 <div class="token-catg-name">
                   {{ catg.name }}<span>{{ catg.catg }}</span>
                 </div>
+                <div class="token-catg-desc" v-if="catg.description">{{ catg.description }}</div>
                 <div class="token-vars" :class="[item.type, catg.catg]">
                   <div
                     class="token-item"
@@ -382,6 +383,28 @@ const onThemeTypeClick = (idx: number) => {
                 </div>
               </div>
             </div>
+            <div 
+              class="token-item" 
+              v-for="(tk, idx) in item.value[2].value"
+              :key="tk.key"
+            >
+              <div class="token-display font">
+                <div class="token-val">
+                  字重[{{ tk.key }}]: {{ tk.value[currentStyle] }}
+                </div>
+              </div>
+            </div>
+            <div 
+              class="token-item" 
+              v-for="(tk, idx) in item.value[3].value"
+              :key="tk.key"
+            >
+              <div class="token-display font">
+                <div class="token-val">
+                  字体系列[{{ tk.key }}]: {{ tk.value[currentStyle] }}
+                </div>
+              </div>
+            </div>
           </template>
         </div>
       </div>
@@ -404,6 +427,9 @@ const onThemeTypeClick = (idx: number) => {
 
 .design-token-page {
   background-color: var(--o-color-fill1);
+
+  font-family: var(--o-font_family);
+  font-weight: var(--o-font_weight-regular);
 }
 
 .icon {
@@ -472,6 +498,11 @@ h2 {
     color: var(--c3);
     margin-left: 8px;
   }
+}
+.token-catg-desc {
+  font-size: 14px;
+  color: #666;
+  margin-top: 8px;
 }
 .token-vars {
   display: flex;
@@ -564,6 +595,11 @@ h2 {
   margin-top: 8px;
   color: var(--c3);
   font-size: 12px;
+  max-width: 300px;
+  text-align: left;
+  .font &{
+    max-width: none;
+  }
 }
 .token-name {
   margin-top: 8px;

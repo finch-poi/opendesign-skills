@@ -11,6 +11,12 @@ export const routes = [
     title: "opendesign Token",
     component: () => import("./pages/token-view/TokenView.vue"),
   },
+  {
+    path: "/responsive-view",
+    name: "responsive-view",
+    title: "Responsive Token",
+    component: () => import("./pages/responsive-view/ResponsiveView.vue"),
+  },
 ];
 
 export const router = createRouter({
