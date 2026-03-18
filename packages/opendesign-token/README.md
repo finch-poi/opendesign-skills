@@ -47,6 +47,49 @@ opendesign设计系统字体默认为鸿蒙字体，支持400、600字重，可�
 import '@opensig/opendesign-token/fonts/css';
 ```
 
+## 调用响应式变量
+
+引入任意皮肤 token 后，响应式变量（`--o-r-*`, 其中的 `r` 指的是 **responsive**）会自动生效，无需额外导入。变量会根据视口宽度在不同断点自动切换取值。
+
+数据源：`tokens/responsive-token.json`（字号、行高、间距）、`tokens/grid-token.json`（栅格系统）。
+
+### 字号 / 行高
+
+```css
+.title {
+  font-size: var(--o-r-font_size-h1);
+  line-height: var(--o-r-line_height-h1);
+}
+```
+
+### 间距
+
+```css
+.section {
+  padding: var(--o-r-gap-6) var(--o-r-gap-4);
+}
+```
+
+### 栅格
+使用内置的栅格容器类：
+
+```vue
+<template>
+  <div class="o-r-grid-container">
+    <div class="child1"></div>
+    <div class="child2"></div>
+    <div class="child3"></div>
+  </div>
+</template>
+
+<style>
+  .child1 {
+    width: var(--o-r-grid-3); // 占据3栅格
+  }
+</style>
+```
+
+
 ## 许可
 
 opendesign 使用 [MIT license](https://opensource.org/licenses/MIT) 许可证书。

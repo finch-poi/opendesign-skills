@@ -5,21 +5,19 @@
   "type": "module",
   "files": ["themes", "tokens", "fonts", "code-snippets"],
   "scripts": {
-    "build:a": "open-scripts gen:token --config ./configs/ascend.token.config.cts",
-    "build:k": "open-scripts gen:token --config ./configs/kunpeng.token.config.cts",
-    "build:e": "open-scripts gen:token --config ./configs/openEuler.token.config.cts",
-    "build:g": "open-scripts gen:token --config ./configs/openGauss.token.config.cts",
-    "build:u": "open-scripts gen:token --config ./configs/openUbmc.token.config.cts",
-    "build:m": "open-scripts gen:token --config ./configs/mindspore.token.config.cts",
-    "build:all": "pnpm build:a && pnpm build:k && pnpm build:e && pnpm build:g && pnpm build:u && pnpm build:m",
+    "build:a": "open-scripts gen:token --config ./configs/ascend.token.config.ts",
+    "build:k": "open-scripts gen:token --config ./configs/kunpeng.token.config.ts",
+    "build:e": "open-scripts gen:token --config ./configs/openEuler.token.config.ts",
+    "build:g": "open-scripts gen:token --config ./configs/openGauss.token.config.ts",
+    "build:u": "open-scripts gen:token --config ./configs/openUbmc.token.config.ts",
+    "build:m": "open-scripts gen:token --config ./configs/mindspore.token.config.ts",
+    "build:all": "pnpm build:a && pnpm build:k && pnpm build:e && pnpm build:g && pnpm build:u && pnpm build:m && node ./scripts/inject-responsive.js",
     "release": "pnpm publish --registry https://registry.npmjs.org"
   },
-  "dependencies": {
-  },
   "devDependencies": {
-    "@opensig/open-scripts": "1.0.4",
-    "typescript": "^5.8.2",
-    "@types/node": "^22.13.1"
+    "@opensig/open-scripts": "1.0.5",
+    "@types/node": "^22.13.1",
+    "typescript": "^5.8.2"
   },
   "publishConfig": {
     "access": "public"
