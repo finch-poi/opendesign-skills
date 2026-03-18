@@ -1,9 +1,14 @@
 {
   "name": "@opensig/opendesign-token",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "description": "Theme tokens for opendesign design sistem",
   "type": "module",
-  "files": ["themes", "tokens", "fonts", "code-snippets"],
+  "files": [
+    "themes",
+    "tokens",
+    "fonts",
+    "code-snippets"
+  ],
   "scripts": {
     "build:a": "open-scripts gen:token --config ./configs/ascend.token.config.ts",
     "build:k": "open-scripts gen:token --config ./configs/kunpeng.token.config.ts",
@@ -15,7 +20,7 @@
     "release": "pnpm publish --registry https://registry.npmjs.org"
   },
   "devDependencies": {
-    "@opensig/open-scripts": "1.0.5",
+    "@opensig/open-scripts": "1.0.6",
     "@types/node": "^22.13.1",
     "typescript": "^5.8.2"
   },
@@ -26,7 +31,7 @@
   "bugs": "https://atomgit.com/openeuler/opendesign-token/issues",
   "homepage": "",
   "repository": {
-      "type": "git",
-      "url": "https://atomgit.com/openeuler/opendesign-token.git"
+    "type": "git",
+    "url": "https://atomgit.com/openeuler/opendesign-token.git"
   }
 }

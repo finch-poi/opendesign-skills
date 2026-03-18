@@ -96,6 +96,14 @@ opendesign 使用 [MIT license](https://opensource.org/licenses/MIT) 许可证�
 
 ## 变更日志
 
+### 0.0.10
+
+- 增加响应式字号、行高、间距、栅格变量
+
+### 0.0.9
+
+- 默认字体刷新为Harmony snas sc
+
 ### 0.0.8
 
 - fix：修复openeuler皮肤变量命名拼写错误：`o-color-mian1` -> `o-color-main1`
