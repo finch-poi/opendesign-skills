@@ -2,40 +2,45 @@ import gridToken from '../tokens/grid-token.json' with { type: 'json' };
 
 const {variablePrefix, maxColumnCount, breakpoints} = gridToken;
 
+const breakpointMapHandler = (breakpoint) => {
+  let css = ''
+  const {minWidth, maxWidth, width, padding, gutter, columns} = breakpoint;
+  let mediaQuery = '@media screen and ';
+  const conditions = [];
+
+  if (minWidth) conditions.push(`(min-width: ${minWidth}px)`);
+  if (maxWidth) conditions.push(`(max-width: ${maxWidth}px)`);
+
+  mediaQuery += conditions.join(' and ');
+
+  css += `${mediaQuery} {\n`;
+  css += '  :root {\n';
+  css += `    /** 栅格整体外侧左右留白 */\n`;
+  css += `    --${variablePrefix}-padding: ${padding};\n`;
+  css += `    /** 当前像素下布局总宽 */\n`;
+  css += `    --${variablePrefix}-layout-width: ${width};\n`;
+  css += `    /** 一个水槽的宽度 */\n`;
+  css += `    --${variablePrefix}-column-gutter: ${gutter};\n`;
+  css += `    /** 栅格的总数量 */\n`;
+  css += `    --${variablePrefix}-column-total: ${columns};\n`;
+  css += `    /** 一个栅格的宽度 */\n`;
+  css += `    --${variablePrefix}-column-width: calc(\n`;
+  css += `      (var(--${variablePrefix}-layout-width) - var(--${variablePrefix}-padding) * 2 - var(--${variablePrefix}-column-gutter) * (var(--${variablePrefix}-column-total) - 1)) / var(--${variablePrefix}-column-total)\n`;
+  css += `    );\n`;
+  css += `    /** 全栅格的宽度 */\n`;
+  css += `    --${variablePrefix}-full: calc(var(--${variablePrefix}-layout-width) - var(--${variablePrefix}-padding) * 2);\n`;
+  css += '  }\n';
+  css += '}\n\n';
+
+  return css;
+};
+
 export const genCss = () => {
   // 构建CSS字符串
   let css = '';
 
   // 1. 生成断点对应的媒体查询和根变量
-  breakpoints.forEach(breakpoint => {
-    const {minWidth, maxWidth, width, padding, gutter, columns} = breakpoint;
-    let mediaQuery = '@media screen and ';
-    const conditions = [];
-
-    if (minWidth) conditions.push(`(min-width: ${minWidth}px)`);
-    if (maxWidth) conditions.push(`(max-width: ${maxWidth}px)`);
-
-    mediaQuery += conditions.join(' and ');
-
-    css += `${mediaQuery} {\n`;
-    css += '  :root {\n';
-    css += `    /** 栅格整体外侧左右留白 */\n`;
-    css += `    --${variablePrefix}-padding: ${padding};\n`;
-    css += `    /** 当前像素下布局总宽 */\n`;
-    css += `    --${variablePrefix}-layout-width: ${width};\n`;
-    css += `    /** 一个水槽的宽度 */\n`;
-    css += `    --${variablePrefix}-column-gutter: ${gutter};\n`;
-    css += `    /** 栅格的总数量 */\n`;
-    css += `    --${variablePrefix}-column-total: ${columns};\n`;
-    css += `    /** 一个栅格的宽度 */\n`;
-    css += `    --${variablePrefix}-column-width: calc(\n`;
-    css += `      (var(--${variablePrefix}-layout-width) - var(--${variablePrefix}-padding) * 2 - var(--${variablePrefix}-column-gutter) * (var(--${variablePrefix}-column-total) - 1)) / var(--${variablePrefix}-column-total)\n`;
-    css += `    );\n`;
-    css += `    /** 全栅格的宽度 */\n`;
-    css += `    --${variablePrefix}-full: calc(var(--${variablePrefix}-layout-width) - var(--${variablePrefix}-padding) * 2);\n`;
-    css += '  }\n';
-    css += '}\n\n';
-  });
+  css += breakpoints.map(breakpointMapHandler).join('');
 
   // 2. 生成1~maxColumnCount的列宽变量
   css += `:root {\n`;
