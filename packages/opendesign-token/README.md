@@ -96,6 +96,10 @@ opendesign 使用 [MIT license](https://opensource.org/licenses/MIT) 许可证�
 
 ## 变更日志
 
+### 0.0.11
+
+- 增加响应式栅格楼层正文宽度(`--o-r-grid-section-width`)、楼层左右留白(`--o-r-grid-section-padding`)变量
+
 ### 0.0.10
 
 - 增加响应式字号、行高、间距、栅格变量
