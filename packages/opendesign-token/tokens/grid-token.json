@@ -8,15 +8,26 @@
       "width": "1920px",
       "padding": "64px",
       "gutter": "32px",
-      "columns": 24
+      "columns": 24,
+      "section": 20
     },
     {
-      "minWidth": 1441,
+      "minWidth": 1681,
       "maxWidth": 1920,
       "width": "100vw",
       "padding": "64px",
       "gutter": "32px",
-      "columns": 24
+      "columns": 24,
+      "section": 20
+    },
+    {
+      "minWidth": 1441,
+      "maxWidth": 1680,
+      "width": "100vw",
+      "padding": "64px",
+      "gutter": "32px",
+      "columns": 24,
+      "section": 22
     },
     {
       "minWidth": 1201,
@@ -24,7 +35,8 @@
       "width": "100vw",
       "padding": "40px",
       "gutter": "24px",
-      "columns": 24
+      "columns": 24,
+      "section": 22
     },
     {
       "minWidth": 841,
@@ -32,7 +44,8 @@
       "width": "100vw",
       "padding": "32px",
       "gutter": "16px",
-      "columns": 12
+      "columns": 12,
+      "section": 12
     },
     {
       "minWidth": 601,
@@ -40,7 +53,8 @@
       "width": "100vw",
       "padding": "32px",
       "gutter": "16px",
-      "columns": 8
+      "columns": 8,
+      "section": 8
     },
     {
       "minWidth": null,
@@ -48,7 +62,8 @@
       "width": "100vw",
       "padding": "24px",
       "gutter": "12px",
-      "columns": 4
+      "columns": 4,
+      "section": 4
     }
   ]
 }

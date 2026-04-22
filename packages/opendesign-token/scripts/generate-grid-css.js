@@ -4,7 +4,8 @@ const {variablePrefix, maxColumnCount, breakpoints} = gridToken;
 
 const breakpointMapHandler = (breakpoint) => {
   let css = ''
-  const {minWidth, maxWidth, width, padding, gutter, columns} = breakpoint;
+  const {minWidth, maxWidth, width, padding, gutter, columns, section} = breakpoint;
+  const sectionSideDiffMultiple = (columns - section) / 2;
   let mediaQuery = '@media screen and ';
   const conditions = [];
 
@@ -29,6 +30,10 @@ const breakpointMapHandler = (breakpoint) => {
   css += `    );\n`;
   css += `    /** 全栅格的宽度 */\n`;
   css += `    --${variablePrefix}-full: calc(var(--${variablePrefix}-layout-width) - var(--${variablePrefix}-padding) * 2);\n`;
+  css += `    /** 楼层正文宽度 */\n`;
+  css += `    --${variablePrefix}-section-width: var(--${variablePrefix}-${section});\n`;
+  css += `    /** 楼层左右留白 */\n`;
+  css += `    --${variablePrefix}-section-padding: ${sectionSideDiffMultiple ? `calc(var(--${variablePrefix}-padding) + (var(--${variablePrefix}-column-width) + var(--${variablePrefix}-column-gutter)) * ${sectionSideDiffMultiple})` : `var(--${variablePrefix}-padding)`};\n`;
   css += '  }\n';
   css += '}\n\n';
 
