@@ -11,6 +11,7 @@ node_modules
 # dist 支持gitee pages
 dist
 dist-ssr
+!packages/opendesign-token/fonts/dist
 *.local
 
 # Editor directories and files

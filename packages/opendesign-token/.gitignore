@@ -10,7 +10,9 @@ lerna-debug.log*
 node_modules
 themes
 code-snippets
+# dist 为构建产物，但 fonts/dist 为字体分片产物，需提交到仓库供消费者直接使用
 dist
+!fonts/dist
 dist-ssr
 *.local
 
