@@ -17,10 +17,10 @@
     "noEmit": true
   },
   "include": [
-    "packages/test/src/**/*.ts",
-    "packages/test/src/**/*.d.ts",
-    "packages/test/src/**/*.tsx",
-    "packages/test/src/**/*.vue",
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",
   ],
   "references": [
     {
