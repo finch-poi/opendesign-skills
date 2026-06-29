@@ -41,10 +41,52 @@ import "@opensig/opendesign-token/themes/e.dark.token.css";
 | openGauss | u-light | u-dark |
 
 ## 调用鸿蒙字体
-opendesign设计系统字体默认为鸿蒙字体，支持400、600字重，可以引入对应字体文件
+opendesign设计系统字体默认为鸿蒙字体（HarmonyOS Sans SC），支持 400、600 字重。使用时需要两步：先引入字体文件加载字体资源，再通过字体变量应用到元素。
+
+### 1. 引入字体文件
+
+引入后会注册 `HarmonyOS-Hans` 字体族（已按 unicode-range 分片，仅按需加载用到的字符）。
 
 ```js
 import '@opensig/opendesign-token/fonts/css';
+```
+
+> 若只需某一字重，可按需引入以减小体积：
+> ```js
+> import '@opensig/opendesign-token/fonts/dist/regular/font.css';  // 400
+> import '@opensig/opendesign-token/fonts/dist/bold/font.css';     // 600
+> ```
+
+### 2. 通过变量应用字体
+
+字体相关变量定义在皮肤 token 文件中，需先引入任意一套皮肤 token（见上文「调用皮肤变量」）。引入后即可使用以下变量：
+
+**字体族**
+
+| 变量 | 值 | 说明 |
+| ---- | --- | ---- |
+| `--o-font_family` | `HarmonyOS-Hans, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif` | 常规字体，首选鸿蒙字体，未安装时回退到系统字体 |
+| `--o-font_family-code` | `SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace` | 代码字体 |
+
+**字重**
+
+| 变量 | 值 | 说明 |
+| ---- | --- | ---- |
+| `--o-font_weight-regular` | `400` | 常规 |
+| `--o-font_weight-bold` | `600` | 加粗 |
+
+### 3. 使用示例
+
+全局应用鸿蒙字体（推荐在根容器设置）：
+
+```css
+:root {
+  font-family: var(--o-font_family);
+}
+
+code {
+    font-family: var(--o-font_family-code);
+}
 ```
 
 ## 调用响应式变量
