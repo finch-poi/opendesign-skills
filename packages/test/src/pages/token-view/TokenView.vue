@@ -392,6 +392,18 @@ const onThemeTypeClick = (idx: number) => {
                 <div class="token-val">
                   字重[{{ tk.key }}]: {{ tk.value[currentStyle] }}
                 </div>
+                <div
+                  class="token-show-font"
+                  :style="{ fontWeight: tk.value[currentStyle] }"
+                >
+                  {{ tk.name }}
+                </div>
+                <div
+                  class="token-show-font"
+                  :style="{ fontWeight: tk.value[currentStyle], fontStyle: 'italic' }"
+                >
+                  HarmonyOS Sans Italic（拉丁斜体）
+                </div>
               </div>
             </div>
             <div 

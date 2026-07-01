@@ -1,1 +1,1 @@
-import './dist/all/font.css';
+import './font-harmony.css';

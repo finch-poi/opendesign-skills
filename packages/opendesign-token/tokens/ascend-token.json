@@ -2210,21 +2210,66 @@
     "typeName": "字体",
     "value": [
       {
+        "key": "font_weight-thin",
+        "name": "极细",
+        "description": "极细字重",
+        "value": {
+          "light": "250",
+          "dark": "250"
+        }
+      },
+      {
+        "key": "font_weight-light",
+        "name": "细体",
+        "description": "细体字重",
+        "value": {
+          "light": "300",
+          "dark": "300"
+        }
+      },
+      {
         "key": "font_weight-regular",
         "name": "常规",
-        "description": "常规自重",
+        "description": "常规字重",
         "value": {
           "light": "400",
           "dark": "400"
         }
       },
       {
-        "key": "font_weight-bold",
-        "name": "加粗",
-        "description": "常规自重",
+        "key": "font_weight-medium",
+        "name": "中等",
+        "description": "中等字重",
+        "value": {
+          "light": "500",
+          "dark": "500"
+        }
+      },
+      {
+        "key": "font_weight-semibold",
+        "name": "半粗",
+        "description": "半粗字重",
         "value": {
           "light": "600",
           "dark": "600"
+        }
+      },
+      {
+        "key": "font_weight-bold",
+        "name": "加粗",
+        "description": "加粗字重",
+        "value": {
+          "light": "700",
+          "dark": "700"
+        }
+      },
+      {
+        "key": "font_weight-black",
+        "name": "超粗",
+        "description": "超粗字重",
+        "value": {
+          "light": "900",
+          "dark": "900"
         }
       }
     ]
@@ -2239,8 +2284,8 @@
         "name": "常规字体",
         "description": "常规字体",
         "value": {
-          "light": "HarmonyOS-Hans, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif",
-          "dark": "HarmonyOS-Hans, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif"
+          "light": "'HarmonyOS Sans', 'HarmonyOS Sans SC', Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif",
+          "dark": "'HarmonyOS Sans', 'HarmonyOS Sans SC', Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif"
         }
       },
       {

@@ -1,6 +1,6 @@
 {
   "name": "@opensig/opendesign-token",
-  "version": "0.0.11",
+  "version": "0.1.1",
   "description": "Theme tokens for opendesign design system",
   "type": "module",
   "files": [
@@ -16,7 +16,6 @@
     "build:g": "open-scripts gen:token --config ./configs/openGauss.token.config.ts",
     "build:u": "open-scripts gen:token --config ./configs/openUbmc.token.config.ts",
     "build:m": "open-scripts gen:token --config ./configs/mindspore.token.config.ts",
-    "build:font": "node ./scripts/slice-font.js",
     "build:all": "pnpm build:a && pnpm build:k && pnpm build:e && pnpm build:g && pnpm build:u && pnpm build:m && node ./scripts/inject-responsive.js",
     "release": "pnpm publish --registry https://registry.npmjs.org"
   },

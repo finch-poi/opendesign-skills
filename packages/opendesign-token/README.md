@@ -41,20 +41,19 @@ import "@opensig/opendesign-token/themes/e.dark.token.css";
 | openGauss | u-light | u-dark |
 
 ## 调用鸿蒙字体
-opendesign设计系统字体默认为鸿蒙字体（HarmonyOS Sans SC），支持 400、600 字重。使用时需要两步：先引入字体文件加载字体资源，再通过字体变量应用到元素。
+opendesign设计系统字体默认为鸿蒙字体（HarmonyOS Sans SC），支持 250、300、400、500、600、700、900 七档字重。使用时需要两步：先引入字体文件加载字体资源，再通过字体变量应用到元素。
 
 ### 1. 引入字体文件
 
-引入后会注册 `HarmonyOS-Hans` 字体族（已按 unicode-range 分片，仅按需加载用到的字符）。
+引入后会注册 `'HarmonyOS Sans SC'`（中文）与 `'HarmonyOS Sans'`（拉丁）字体族（仅按需加载实际用到的字符）。
 
 ```js
 import '@opensig/opendesign-token/fonts/css';
 ```
 
-> 若只需某一字重，可按需引入以减小体积：
+> 若只需某一字重，可按需引入以减小体积（`sc-` 为中文字体，`sans-` 为拉丁字体）：
 > ```js
-> import '@opensig/opendesign-token/fonts/dist/regular/font.css';  // 400
-> import '@opensig/opendesign-token/fonts/dist/bold/font.css';     // 600
+> import '@opensig/opendesign-token/fonts/sc-regular/font.min.css';  // 400
 > ```
 
 ### 2. 通过变量应用字体
@@ -65,15 +64,26 @@ import '@opensig/opendesign-token/fonts/css';
 
 | 变量 | 值 | 说明 |
 | ---- | --- | ---- |
-| `--o-font_family` | `HarmonyOS-Hans, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif` | 常规字体，首选鸿蒙字体，未安装时回退到系统字体 |
+| `--o-font_family` | `'HarmonyOS Sans', 'HarmonyOS Sans SC', Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC','Microsoft YaHei',Arial,sans-serif` | 常规字体，拉丁文优先鸿蒙拉丁体（含真斜体），中文用鸿蒙中文字体，未安装时回退到系统字体 |
 | `--o-font_family-code` | `SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace` | 代码字体 |
+
+> **字体族自动分流**：`--o-font_family` 将 `'HarmonyOS Sans'`（拉丁族）排在 `'HarmonyOS Sans SC'`（中文族）之前。浏览器逐族匹配：拉丁字符命中 `'HarmonyOS Sans'`（有独立 italic 面，`font-style: italic` 可直接渲染真斜体）；中文字符因拉丁族 `unicode-range` 不覆盖 CJK 而自动穿透到 `'HarmonyOS Sans SC'`。中文无源文件斜体，`font-style: italic` 会合成伪斜体。
 
 **字重**
 
 | 变量 | 值 | 说明 |
 | ---- | --- | ---- |
+| `--o-font_weight-thin` | `250` | 极细 |
+| `--o-font_weight-light` | `300` | 细体 |
 | `--o-font_weight-regular` | `400` | 常规 |
-| `--o-font_weight-bold` | `600` | 加粗 |
+| `--o-font_weight-medium` | `500` | 中等 |
+| `--o-font_weight-semibold` | `600` | 半粗 |
+| `--o-font_weight-bold` | `700` | 加粗 |
+| `--o-font_weight-black` | `900` | 超粗 |
+
+> **字重说明**：字重变量共七档，与鸿蒙字体 `@font-face` 注册的七个字面一一对应——`250`（thin）、`300`（light）、`400`（regular）、`500`（medium）、`600`（semibold）、`700`（bold）、`900`（black）。CSS `font-weight` 数值与 `@font-face` 字面精确匹配，无需就近匹配。
+
+> **实际开发**：日常使用以 `--o-font_weight-regular`（`400`）和 `--o-font_weight-semibold`（`600`）两档为主，前者用于正文，后者用于标题、强调等场景。
 
 ### 3. 使用示例
 
@@ -85,7 +95,7 @@ import '@opensig/opendesign-token/fonts/css';
 }
 
 code {
-    font-family: var(--o-font_family-code);
+  font-family: var(--o-font_family-code);
 }
 ```
 
@@ -135,37 +145,3 @@ code {
 ## 许可
 
 opendesign 使用 [MIT license](https://opensource.org/licenses/MIT) 许可证书。
-
-## 变更日志
-
-### 0.0.11
-
-- 增加响应式栅格楼层正文宽度(`--o-r-grid-section-width`)、楼层左右留白(`--o-r-grid-section-padding`)变量
-
-### 0.0.10
-
-- 增加响应式字号、行高、间距、栅格变量
-
-### 0.0.9
-
-- 默认字体刷新为Harmony snas sc
-
-### 0.0.8
-
-- fix：修复openeuler皮肤变量命名拼写错误：`o-color-mian1` -> `o-color-main1`
-
-### 0.0.7
-
-- 新增字体、字重变量
-
-### 0.0.3
-
-- 新增鸿蒙字体定义
-
-### 0.0.2
-
-- 新增-o-color-main2 渐变色变量，同时新增-o-color-main2-angle，可定制渐变方向
-
-### 0.0.1
-
-- 新增皮肤变量
