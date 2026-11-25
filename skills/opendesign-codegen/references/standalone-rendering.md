@@ -4,7 +4,7 @@
 
 本 skill 有两条产出路径，各有主场景：**工程内代码**走 Vue SFC + bundler（[starter-page.vue](starter-page.vue)）；**单文件 DEMO**——无目标工程、需要一个直接浏览器打开即渲染**真实 `@opensig/opendesign` 组件**的单文件 HTML（演示 / 设计评审 / 静态交付）——走本文件的 UMD + CDN 方式，这是单文件 DEMO 的主路径。
 
-**前提**：已确认本次使用 OpenDesign 设计系统（见 [SKILL.md 适用前提](../SKILL.md) 入口二）；未使用 OpenDesign 的自由视觉单文件生成不属于本 skill。
+**前提**：已确认本次使用 OpenDesign 设计系统（见 [SKILL.md 适用前提](../SKILL.md) 入口二）；未使用 OpenDesign 的自由视觉单文件生成不属于本 skill。页面需要整站导航 / 页脚 / Cookie 提示等**站点级组件**、且项目已使用或确需 OpenDesignPlus 时，这部分组件的加载链不在本文件，见 [`../../opendesign-plus/SKILL.md`](../../opendesign-plus/SKILL.md) 的单文件加载清单。
 
 | | 工程内代码 | 单文件 DEMO（本文件） |
 |---|---|---|

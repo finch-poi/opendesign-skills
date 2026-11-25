@@ -19,9 +19,10 @@ pnpx skills add https://atomgit.com/openeuler/opendesign-skills.git --skill open
 pnpx skills add https://atomgit.com/openeuler/opendesign-skills.git --skill opendesign-tokens
 pnpx skills add https://atomgit.com/openeuler/opendesign-skills.git --skill opendesign-design
 pnpx skills add https://atomgit.com/openeuler/opendesign-skills.git --skill opendesign-codegen
+pnpx skills add https://atomgit.com/openeuler/opendesign-skills.git --skill opendesign-plus
 ```
 
-> opendesign-application 指导工程化集成与脚手架起手；opendesign-components / scripts / tokens 生产 Vue 代码；opendesign-design 生产 Pixso 设计稿；opendesign-codegen 让 AI 从设计意图直出合规的 Vue+OpenDesign 代码（面向设计师）。各 skill 互补，可按需安装。
+> opendesign-application 指导工程化集成与脚手架起手；opendesign-components / scripts / tokens 生产 Vue 代码；opendesign-design 生产 Pixso 设计稿；opendesign-codegen 让 AI 从设计意图直出合规的 Vue+OpenDesign 代码（面向设计师）；opendesign-plus 覆盖承担整站框架的站点级组件（站点导航 / 页脚 / Cookie 合规提示）与配套组合式函数，含单文件 HTML 直接渲染的加载清单。各 skill 互补，可按需安装。
 
 安装后，skill 会自动注入到支持的 AI 编码工具。
 
@@ -41,6 +42,7 @@ pnpx skills experimental_install
 | [opendesign-tokens](#opendesign-tokens) | `@opensig/opendesign-token` | 3 套主题的设计令牌体系 | [SKILL.md](skills/opendesign-tokens/SKILL.md) | [CHANGELOG.md](skills/opendesign-tokens/CHANGELOG.md) |
 | [opendesign-design](#opendesign-design) | Pixso MCP（无 npm 包） | 27 个组件设计规范 + 7 楼层模板 + 536 变体 + 187 图标 | [SKILL.md](skills/opendesign-design/SKILL.md) | [CHANGELOG.md](skills/opendesign-design/CHANGELOG.md) |
 | [opendesign-codegen](#opendesign-codegen) | `@opensig/opendesign` + `@opensig/opendesign-token` | 设计意图直出合规 Vue+OpenDesign 代码（约束 + SFC 模板 + 示例） | [SKILL.md](skills/opendesign-codegen/SKILL.md) | [CHANGELOG.md](skills/opendesign-codegen/CHANGELOG.md) |
+| [opendesign-plus](#opendesign-plus) | `@opendesign-plus/components` + `@opendesign-plus/composables` | 10 个站点级组件（站点导航 / 页脚 / Cookie 提示 / 导航工具项 / 全局配置）+ 4 组组合式函数 + 单文件 UMD 加载清单 | [SKILL.md](skills/opendesign-plus/SKILL.md) | [CHANGELOG.md](skills/opendesign-plus/CHANGELOG.md) |
 
 ---
 
@@ -327,6 +329,48 @@ skills/opendesign-codegen/
 
 ---
 
+## opendesign-plus
+
+**用途**：搭建带真实站点导航与页脚的页面时加载此 skill。覆盖 OpenDesignPlus 生态的**站点级组件**（承担整站框架的 OHeader / OHeaderMobile / OFooter / OCookieNotice / 导航工具项 / OPlusConfigProvider）与配套组合式函数（主题、登录态、多语言、断点）。
+
+**适用场景**：
+- 社区门户 / 内容站的整站骨架（导航 + 页脚 + Cookie 合规提示）
+- 站点导航工具区装配（搜索 / 主题切换 / 用户 / 语言切换 / 源码仓入口）
+- 主题集成（createTheme + data-o-theme）、登录态路由守卫、双语切换
+- **无构建环境的单文件 HTML 里直接渲染这些组件**（原型页 / 演示页）
+- 单文件与工程两种形态之间选型前核对组件可用性（含「element-plus 依赖只对整包成立、OHeader / OFooter 代码不引用它」的事实澄清）
+
+**覆盖 10 个组件 + 4 组组合式函数**（基线 components 0.0.1-rc.115 / composables 0.0.1-rc.10）：
+
+| 组件 | 说明 |
+|------|------|
+| OHeader / OHeaderMobile | 桌面 / 移动站点导航（含全宽下拉面板、平铺模式、抽屉） |
+| OFooter | 站点页脚（列表式与沉浸式简单模式） |
+| OHeaderSearch | 导航栏搜索（历史 / 热词 / 联想 / 以图搜图） |
+| OHeaderTheme / OHeaderUser / OHeaderLanguageSwitcher / OHeaderSourceCode | 导航栏四个工具组件 |
+| OCookieNotice | Cookie 合规提示条与同意明细对话框 |
+| OPlusConfigProvider | 站点级组件全局配置注入 |
+
+**单文件加载清单**：样式三件 + 脚本 12 步加载顺序、全局名对照与三处垫片（video.js / cropperjs 为条件加载行，不计步），均经真实浏览器链路验证（components UMD 待上游合入发布，发布前用本地构建产物）。
+
+**与其他 skill 的关系**：
+- 组件 API 与 `opendesign-components` 互补：那边是通用组件（页面内容），这边是站点级组件（整站骨架）
+- token 取值看 `opendesign-tokens`；工程化集成惯例参考 `opendesign-application`
+
+**目录结构**：
+```
+skills/opendesign-plus/
+├── SKILL.md                          # 入口：安装 / 形态决策红线 / 主题配置 / 索引
+├── CHANGELOG.md                      # 变更记录
+└── references/
+    ├── {name}.{visual|usage|style}.md  # 组件三文件拆分（同 opendesign-components 惯例）
+    ├── use-theme.md / use-login.md / use-locale.md / use-screen.md
+    ├── standalone-rendering.md          # 单文件 HTML（UMD + CDN）加载清单
+    └── snapshots/                       # 各断点真实渲染截图
+```
+
+---
+
 ## Skill 之间的关系
 
 ```
@@ -340,10 +384,11 @@ skills/opendesign-codegen/
                                         │   opendesign-components ◄──┘
                                         │   (48 个 Vue 3 UI 组件)
                                         │       │
-                                        │       │ 被业务项目使用
-                                        │       ▼
-                                        │  opendesign-application
-                                        │  (工程化集成 + 脚手架 + Code Review)
+                                        │       │ 被业务项目使用          opendesign-plus
+                                        │       ▼                      (站点级组件：整站骨架，
+                                        │  opendesign-application ◄────  两套脚手架已内置集成；
+                                        │  (工程化集成 + 脚手架 +        前提是项目已使用或
+                                        │   Code Review)                确需 OpenDesignPlus)
                                         │       │
                                         │       │ 指导业务项目落地
                                         │       ▼
@@ -359,6 +404,7 @@ skills/opendesign-codegen/
 3. 选择主题，引入 token CSS（参考 **opendesign-tokens**）
 4. 集成主题系统与样式基础设施（参考 **opendesign-application**）
 5. 使用组件搭建页面（参考 **opendesign-components**）
+5b. 搭整站导航 / 页脚 / Cookie 提示——项目已使用或确需 OpenDesignPlus 站点级组件时，参考 **opendesign-plus**（application 脚手架已内置集成）
 6. 如有自定义图标，使用 `gen:icon`（参考 **opendesign-scripts**）
 
 **B. 设计稿生产（设计侧）**：
@@ -372,13 +418,15 @@ skills/opendesign-codegen/
 
 | 指标 | 数量 |
 |------|------|
-| Skill 大类 | 6 |
+| Skill 大类 | 7 |
 | 工程化落地指南 | 5 reference + 2 脚手架 |
 | 组件 Skill（代码侧） | 46 |
+| 站点级组件 Skill（代码侧） | 10 组件 + 4 组组合式函数 |
 | 脚本 Skill | 5 |
 | Token 参考 | 7 |
 | 组件设计规范（设计侧） | 21 |
 | componentKey 变体索引 | 536 |
 | 图标 componentKey 索引 | 187 |
 | 代码直出约束/模板/示例 | 6 |
-| 参考文件总计 | 92 |
+| 站点级单文件加载清单与快照 | 1 + 27 快照 |
+| 参考文件总计 | 124 |

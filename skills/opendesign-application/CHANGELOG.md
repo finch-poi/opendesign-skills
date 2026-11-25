@@ -6,6 +6,11 @@
 
 ---
 
+## 2026-11-27
+
+### 更新
+- 补交叉引用：「与同级 skill 的边界」路由表补一行——站点级组件与组合式函数（项目已使用 `@opendesign-plus/*`，或需整站导航 / 页脚 / Cookie 提示）→ [`../opendesign-plus/SKILL.md`](../opendesign-plus/SKILL.md)；frontmatter 描述的边界路由清单同步补「站点级组件（→ opendesign-plus）」。脚手架已内置集成 opendesign-plus，但 skill 间不重复其组件 API。
+
 ## 2026-08-10
 
 ### 新增

@@ -111,15 +111,23 @@
     │       ├── designer-guide.md
     │       ├── examples/
     │       └── assets/
-    └── opendesign-codegen/        ← 代码直出 Skill（设计师侧，从设计意图直出合规 Vue+OpenDesign 代码）
-        ├── SKILL.md               ← 四大约束 + 硬规则 + 工作流（第二层）
+    ├── opendesign-codegen/        ← 代码直出 Skill（设计师侧，从设计意图直出合规 Vue+OpenDesign 代码）
+    │   ├── SKILL.md               ← 四大约束 + 硬规则 + 工作流（第二层）
+    │   ├── CHANGELOG.md           ← 本 skill 变更记录（第二层）
+    │   └── references/
+    │       ├── starter-page.vue        ← 合规 SFC 起手模板（真实 O 组件 + token + 响应式）
+    │       ├── component-cheatsheet.md ← 设计意图 → OpenDesign 组件选用速查
+    │       ├── engineering-rules.md    ← 工程落地约束
+    │       ├── checklist.md            ← 生成后四维度自检清单
+    │       └── examples/               ← feature-section.vue / list-filter-page.vue 示例
+    └── opendesign-plus/           ← 站点级组件 Skill（代码侧，OpenDesignPlus 生态）
+        ├── SKILL.md               ← 入口：安装 / 形态决策红线 / 主题配置 / 索引（第二层）
         ├── CHANGELOG.md           ← 本 skill 变更记录（第二层）
         └── references/
-            ├── starter-page.vue        ← 合规 SFC 起手模板（真实 O 组件 + token + 响应式）
-            ├── component-cheatsheet.md ← 设计意图 → OpenDesign 组件选用速查
-            ├── engineering-rules.md    ← 工程落地约束
-            ├── checklist.md            ← 生成后四维度自检清单
-            └── examples/               ← feature-section.vue / list-filter-page.vue 示例
+            ├── {name}.{visual|usage|style}.md  ← 组件三文件拆分（同 opendesign-components 惯例）
+            ├── use-theme.md / use-login.md / use-locale.md / use-screen.md ← 组合式函数
+            ├── standalone-rendering.md          ← 单文件 HTML（UMD + CDN）加载清单
+            └── snapshots/                       ← 各断点真实渲染截图
 ```
 
 > `skills/` 下采用**平铺结构**（每个组件/命令一个 `.md` 文件），适合直接链接和 RAG 按文件检索。若未来需要为单个组件添加多个文件（如 `.detail.md`），再按需引入文件夹结构。

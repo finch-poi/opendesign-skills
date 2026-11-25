@@ -1,7 +1,7 @@
 ---
 name: opendesign-design
 description: OpenDesign HTML 页面生产指南。当需要生成符合 OpenDesign 设计规范的 HTML 页面（按钮、输入框、卡片、导航等 UI 组件）、应用设计规范（栅格/颜色/字号/间距/圆角）、搭建页面框架时使用此 skill。包含 PC/MB 双断点的变量映射硬约束（字号/行高/间距/栅格/图标尺寸的合法取值白名单），覆盖 27 个组件设计规范。生成的 HTML 遵循 opendesign-codegen 工程规范（--o-* 语义 Token、OpenDesign 组件命名、BEM、响应式 Token），可直接作为设计原型或进一步转译为 Vue SFC 生产代码。
-last_update: 2026-11-17
+last_update: 2026-11-27
 ---
 
 # Design Skill · HTML 页面生成指南
@@ -10,7 +10,7 @@ last_update: 2026-11-17
 
 > 💡 本文件为 AI 执行入口，仅包含生成 HTML 页面所需的指令与约束。完整使用说明、目录结构、协议信息请查看 [README.md](README.md)；请勿全量加载所有子文件，按工作流按需读取即可。
 >
-> 产出物是**手写 HTML** 的设计原型（遵循 OpenDesign 设计规范、可转译 Vue SFC），不渲染真实组件库；若要的是渲染**真实 OpenDesign 组件**（UMD + CDN）的可运行单文件或工程内代码，走 [`../opendesign-codegen/SKILL.md`](../opendesign-codegen/SKILL.md)。
+> 产出物是**手写 HTML** 的设计原型（遵循 OpenDesign 设计规范、可转译 Vue SFC），不渲染真实组件库；若要的是渲染**真实 OpenDesign 组件**（UMD + CDN）的可运行单文件或工程内代码，走 [`../opendesign-codegen/SKILL.md`](../opendesign-codegen/SKILL.md)。其中整站导航 / 页脚 / Cookie 提示要以真实站点级组件渲染、且项目已使用或确需 OpenDesignPlus 时，再走第二跳 [`../opendesign-plus/SKILL.md`](../opendesign-plus/SKILL.md) 的单文件加载清单。
 
 > 🔴 **生成任何页面前，必读以下硬约束文档**：
 > 1. [global/hard-constraints.md](global/hard-constraints.md) — **变量映射硬约束 + 组件组合规则**（合并版）：PC / MB 双断点下，字号 / 行高 / 间距 / 栅格 / 图标尺寸的合法取值白名单，以及按钮对齐 / 排列 / 间距、组件栅格挂靠、卡片间距、禁止组合黑名单及自动校验清单。所有几何数值必须严格选自该白名单，禁止四舍五入、推断或造数。
