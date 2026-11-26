@@ -10,18 +10,23 @@
 
 ```bash
 pnpm add @opensig/opendesign @opensig/opendesign-token
-pnpm add pinia @vueuse/core        # SPA
+pnpm add @opendesign-plus/components @opendesign-plus/composables js-cookie
+pnpm add pinia @vueuse/core vue-router  # SPA
 # 或 SSR 项目：
-pnpm add pinia @vueuse/nuxt        # Nuxt（含模块自动注册）
-pnpm add -D sass-embedded           # SCSS 支持（Vite SPA 必装）
+pnpm add pinia @pinia/nuxt @vueuse/nuxt  # Nuxt（Pinia / VueUse 模块自动注册）
+pnpm add -D sass-embedded               # SCSS 支持（两套均必装）
 ```
 
 | 包 | 用途 | 必要性 |
 |----|------|--------|
 | `@opensig/opendesign` | 组件库本体 | 必需 |
 | `@opensig/opendesign-token` | 主题 Token CSS 变量 + 鸿蒙字体 | 必需 |
-| `pinia` | 主题状态管理（light/dark 持久化） | 推荐 |
-| `@vueuse/core` / `@vueuse/nuxt` | `useScreen()` 等运行时响应式工具 | 主题检测依赖 |
+| `@opendesign-plus/components` | 站点级组件（OHeader / OFooter / OHeaderTheme / OPlusConfigProvider）及其样式 | 必需 |
+| `@opendesign-plus/composables` | 主题管理（`createTheme` 插件 + `useTheme()`） | 必需 |
+| `js-cookie` | `createTheme` 的主题 cookie 读写依赖 | 必需 |
+| `pinia` | 业务状态管理（主题管理已由 `createTheme` 承担） | 推荐 |
+| `@vueuse/core` / `@vueuse/nuxt` | `useScreen()` 等运行时响应式工具 | 推荐 |
+| `vue-router` | SPA 多页面路由（Nuxt 用文件路由，无需安装） | SPA 必需 |
 | `sass-embedded` | 编译 `<style lang="scss">` 与 mixin | 必需 |
 
 > Nuxt 项目通过 `@pinia/nuxt` 模块自动注册 Pinia，无需 `app.use(createPinia())`。
@@ -40,9 +45,11 @@ import '@opensig/opendesign-token/themes/e.light.token.css'
 import '@opensig/opendesign-token/themes/e.dark.token.css'
 // 2. 鸿蒙字体（分片加载，按 unicode-range 切片懒加载）
 import '@opensig/opendesign-token/fonts/font-harmony.css'
-// 3. OpenDesign 组件库样式（使用上述 Token 变量）
-import '@opensig/opendesign/es/index.css'
-// 4. 项目全局样式（可在上述基础上覆盖）
+// 3. OpenDesign 组件库 OpenEuler 主题样式（使用上述 Token 变量，含 OButton/OInput/ODivider 等基础组件）
+import '@opensig/opendesign/es/theme/openeuler/index.css'
+// 4. @opendesign-plus 组件样式（OHeader/OFooter/OHeaderTheme 等站点级组件，来自 @opendesign-plus/components 包）
+import '@opendesign-plus/components/styles'
+// 5. 项目全局样式（可在上述基础上覆盖）
 import './assets/styles/global.scss'
 ```
 
@@ -52,7 +59,8 @@ import './assets/styles/global.scss'
 | 1. Token CSS | 定义 `--o-*` 变量 | Reset 之后、组件之前，后续样式都依赖这些变量 |
 | 2. 鸿蒙字体 | `@font-face` 声明 + 字重注册 | 在组件样式前，避免组件文字回退到系统字体 |
 | 3. 组件库样式 | 组件视觉规则，引用 Token 变量 | 必须在 Token 之后，否则变量未定义 |
-| 4. 全局样式 | body 基线 + 全局渲染类规则（如 `.o-form .o-input` 宽度） | 最后，可覆盖组件库默认 |
+| 4. @opendesign-plus 组件样式 | 站点级组件（OHeader / OFooter / OHeaderTheme）的样式，同样消费 Token 变量 | 在 Token 之后、项目全局样式之前 |
+| 5. 全局样式 | body 基线 + 全局渲染类规则（如 `.o-form .o-input` 宽度） | 最后，可覆盖组件库默认 |
 
 > ⚠️ 把组件样式放在 Token 之前，组件会拿到未定义的 CSS 变量，视觉完全错乱。
 
@@ -69,7 +77,7 @@ import './assets/styles/global.scss'
 | openGauss | `g` | `g.light.token.css` / `g.dark.token.css` |
 | openUBMC | `u` | `u.light.token.css` / `u.dark.token.css` |
 
-**项目初始化时选定一套，运行时只在 light/dark 间切换，不在六社区间切换。** 切换社区需同时更换引入的 token 文件与 store 的 `OPENDESIGN_COMMUNITY` 常量。
+**项目初始化时选定一套，运行时只在 light/dark 间切换，不在六社区间切换。** 切换社区需同时更换引入的 token 文件与 `createTheme` 的 `attributeLightValue` / `attributeDarkValue`（Nuxt 另含 `app.vue` 的 `useHead` 默认值，同步点清单见 [theme-system.md](theme-system.md)）。
 
 ---
 
@@ -77,9 +85,11 @@ import './assets/styles/global.scss'
 
 ```typescript
 // src/main.ts
-import { createApp } from 'vue'
-import { createPinia } from 'pinia'
+import {createApp} from 'vue'
+import {createPinia} from 'pinia'
+import {createTheme} from '@opendesign-plus/composables'
 import App from './App.vue'
+import router from './router'
 
 // —— CSS Reset（归零 UA 默认样式，必须在 Token 之前确保归零最早生效）——
 import './assets/styles/reset.scss'
@@ -89,14 +99,35 @@ import '@opensig/opendesign-token/themes/e.light.token.css'
 import '@opensig/opendesign-token/themes/e.dark.token.css'
 // 2. 鸿蒙字体（分片加载，按 unicode-range 切片懒加载）
 import '@opensig/opendesign-token/fonts/font-harmony.css'
-// 3. OpenDesign 组件库样式（使用上述 Token 变量）
-import '@opensig/opendesign/es/index.css'
-// 4. 项目全局样式（可在上述基础上覆盖）
+// 3. OpenDesign 组件库 OpenEuler 主题样式（使用上述 Token 变量，含 OButton/OInput/ODivider 等基础组件）
+import '@opensig/opendesign/es/theme/openeuler/index.css'
+// 4. @opendesign-plus 组件样式（OHeader/OFooter/OHeaderTheme 等布局组件）
+import '@opendesign-plus/components/styles'
+// 5. 项目全局样式（可在上述基础上覆盖）
 import './assets/styles/global.scss'
 
 const app = createApp(App)
 
 app.use(createPinia())
+app.use(router)
+
+// —— 主题初始化（createTheme 管理 data-o-theme 属性 + cookie 持久化）——
+// attributeLightValue / attributeDarkValue 与 Token CSS 的 data-o-theme 值对齐
+app.use(createTheme({
+  cookieKey: 'opendesign-theme',
+  cookieDomain: '',
+  attribute: 'data-o-theme',
+  attributeLightValue: 'e.light',
+  attributeDarkValue: 'e.dark',
+}))
+
+// —— v-analytics 埋点指令（no-op 实现，实际项目可替换为真实埋点逻辑）——
+// @opendesign-plus/components 的 OHeader 内部 resolveDirective('analytics') 需要此指令已注册
+app.directive('analytics', {
+  mounted() {
+    // no-op: 实际项目可在此处初始化埋点监听
+  },
+})
 
 // —— 可选：全局圆角风格（Ascend 社区用 'pill' 全圆角）——
 // import { initRound } from '@opensig/opendesign'
@@ -104,6 +135,8 @@ app.use(createPinia())
 
 app.mount('#app')
 ```
+
+> 主题插件、`OPlusConfigProvider` 接线与 `OHeaderTheme` 开关的完整说明见 [theme-system.md](theme-system.md)。SPA 模板还包含 `src/router/index.ts`（`createWebHistory` + 懒加载多页面路由）与 `src/data/nav.ts` / `src/data/footer.ts`（OHeader / OFooter 数据配置）。
 
 ---
 
@@ -121,18 +154,23 @@ export default defineNuxtConfig({
     '#icons': fileURLToPath(new URL('./app/icon-components', import.meta.url)),
   },
   css: [
-    // —— OpenDesign 样式（顺序不可调换：CSS Reset → Token → 字体 → 组件 → 全局）——
+    // —— OpenDesign 样式（顺序不可调换：CSS Reset → Token → 字体 → 组件 → @opendesign-plus → 全局）——
     '~/assets/styles/reset.scss',
+    // 1. 主题 Token
     '@opensig/opendesign-token/themes/e.light.token.css',
     '@opensig/opendesign-token/themes/e.dark.token.css',
-    // ⚠️ Nuxt dev/SSR 经 Node ESM loader 加载，font-harmony.css 可能在 Node 报错，
-    // 若遇启动错误改用 font-harmony.css 的非分片版本，或仅在客户端注入
+    // 2. 鸿蒙字体（会在 Nuxt dev/SSR 经 Node 原生 ESM loader 加载，Node 无法识别 .css 扩展名导致启动报错，
+    //    若遇启动错误改用 font-harmony.css 的非分片版本，或仅在客户端注入）
     '@opensig/opendesign-token/fonts/font-harmony.css',
-    '@opensig/opendesign/es/index.css',
+    // 3. OpenDesign 组件库 OpenEuler 主题样式
+    '@opensig/opendesign/es/theme/openeuler/index.css',
+    // 4. @opendesign-plus 组件样式（OHeader/OFooter/OHeaderTheme 等布局组件）
+    '@opendesign-plus/components/styles',
+    // 5. 项目全局样式
     '~/assets/styles/global.scss',
   ],
   vite: {
-    optimizeDeps: { include: ['@opensig/opendesign', '@vueuse/core'] },
+    optimizeDeps: { include: ['@opensig/opendesign', '@opendesign-plus/components'] },
     css: {
       preprocessorOptions: {
         scss: {
@@ -148,7 +186,7 @@ export default defineNuxtConfig({
 })
 ```
 
-> Nuxt 的 Pinia 通过 `@pinia/nuxt` 模块自动注册，无需 `app.use(createPinia())`。`@vueuse/nuxt` 同理自动注册 VueUse composables。
+> Nuxt 的 Pinia 通过 `@pinia/nuxt` 模块自动注册，无需 `app.use(createPinia())`。`@vueuse/nuxt` 同理自动注册 VueUse composables。主题初始化不在 `nuxt.config.ts`——由 `app/plugins/theme.ts` 全栈插件注册 `createTheme`（`app.vue` 的 `useHead` 设 SSR 默认 `data-o-theme`），详见 [theme-system.md](theme-system.md)。
 
 ---
 
@@ -238,11 +276,11 @@ import { OButton } from '@opensig/opendesign'
 
 1. **启动 dev server**：`pnpm dev`
 2. **检查 `<html>` 标签**：浏览器 DevTools 看 `<html data-o-theme="e.light">`（或你选的社区.模式）是否生效
-3. **切换主题**：点击 ThemeToggle 开关（见 [theme-system.md](theme-system.md)），观察 OSwitch 滑动、按钮颜色、背景色自动变化
+3. **切换主题**：点击 Header 上的 `OHeaderTheme` 主题开关（见 [theme-system.md](theme-system.md)），观察按钮颜色、背景色自动变化
 4. **检查 CSS 变量**：DevTools Elements 面板查 `--o-color-primary1` 是否有值
 5. **缩放窗口**：响应式 token（`--o-r-*`）应自动适配字号 / 间距
 
-若 `<html>` 上没有 `data-o-theme` 属性，说明主题 store 未初始化——检查 `useThemeStore()` 是否在 `App.vue` setup 中被调用（SPA）或 plugin 是否注册（Nuxt）。
+若 `<html>` 上没有 `data-o-theme` 属性，说明主题插件未注册——检查 `createTheme` 是否在 `src/main.ts` 中 `app.use`（SPA）或 `app/plugins/theme.ts` 是否存在（Nuxt）。
 
 ---
 

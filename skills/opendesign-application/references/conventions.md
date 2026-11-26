@@ -189,8 +189,8 @@ code review 时遇到 OpenDesign 相关调用，按下表逐项检视：
 
 | 检视项 | 合规 | 违规信号 |
 |--------|------|---------|
-| 引入顺序 | Reset → Token → 字体 → 组件样式 → 全局样式 | 组件样式在 Token 之前；Reset 缺失或在 Token 之后 |
-| 社区 token 文件 | 与 `OPENDESIGN_COMMUNITY` 常量一致 | 引入 `e.*.token.css` 但常量是 `'a'` |
+| 引入顺序 | Reset → Token → 字体 → 组件样式 → @opendesign-plus 组件样式 → 全局样式 | 组件样式在 Token 之前；Reset 缺失或在 Token 之后 |
+| 社区 token 文件 | 与 `createTheme` 的 `attributeLightValue` / `attributeDarkValue` 取值一致 | 引入 `e.*.token.css` 但 `createTheme` 配的是 `a.light` / `a.dark` |
 | 字体引入 | 在组件样式之前 | 字体在组件样式之后 |
 
 ### 3.2 组件用法
@@ -411,7 +411,7 @@ const { isPhonePadSize, isPhonePad } = useScreen()
 <OForm :label-position="isPhonePadSize ? 'top' : 'left'" />
 
 // ✅ 修正方式三：slot 内容替换
-<OSwitch v-model="isDark">
+<OSwitch v-model="checked">
   <template #inactive><OIconMoon /></template>
   <template #active><OIconSun /></template>
 </OSwitch>
@@ -463,7 +463,7 @@ code review 时可用正则快速扫描违规信号：
 | 硬编码 px 字号 | `font-size:\s*\d+px` |
 | 裸 `:hover` | `(?<!@include )&:hover|(?<!@include ):hover`（粗略） |
 | 原生 button | `<button` （在 `.vue` template） |
-| Pinia 解构丢响应 | `const \{ isDark \} = useThemeStore` （不含 `storeToRefs`）— 需读取主题状态时 |
+| 主题切换绕过插件 | `documentElement\.setAttribute\(\S*data-o-theme` （应走 `useTheme()` 的 `setTheme` / `toggleTheme`） |
 | 裸 matchMedia | `window\.matchMedia` （在 `.vue` script，排除 useScreen 内部） |
 | 裸 innerWidth | `window\.innerWidth` （在 `.vue` script） |
 | 硬编码字重 | `font-weight:\s*(600|700|bold)` （在 `.vue` / `.scss`，排除 `var(--o-font_weight-*)`） |

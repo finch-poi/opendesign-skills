@@ -107,11 +107,13 @@ export default defineNuxtConfig({
     '#icons': fileURLToPath(new URL('./app/icon-components', import.meta.url)),
   },
   css: [
+    // 顺序红线：Reset → Token → 字体 → 组件库样式 → @opendesign-plus 组件样式 → 全局样式
     '~/assets/styles/reset.scss',
     '@opensig/opendesign-token/themes/e.light.token.css',
     '@opensig/opendesign-token/themes/e.dark.token.css',
     '@opensig/opendesign-token/fonts/font-harmony.css',
-    '@opensig/opendesign/es/index.css',
+    '@opensig/opendesign/es/theme/openeuler/index.css',
+    '@opendesign-plus/components/styles',
     '~/assets/styles/global.scss',
   ],
   vite: {
