@@ -2,7 +2,7 @@
 
 # 主题系统集成
 
-本页讲清 OpenDesign 主题系统在工程中的完整集成：Pinia store 设计、SSR hydration 处理、社区切换、ThemeToggle 开关组件（基于 OSwitch）。所有代码来自 `templates/` 下的可运行脚手架，可直接复用。
+本页讲清 OpenDesign 主题系统在工程中的完整集成：`createTheme` 插件注册（SPA 与 Nuxt 两种形态）、`useTheme()` composable、SSR 守卫与默认主题、社区切换、`OHeaderTheme` 主题开关。所有代码来自 `templates/` 下的可运行脚手架，可直接复用。`createTheme` / `useTheme` 的完整参数与返回项表格见 opendesign-plus 技能（`@opendesign-plus/composables`），本页只讲工程集成视角，不重复组件 API 细节。
 
 ---
 
@@ -15,203 +15,202 @@ OpenDesign 有六套独立主题（对应六个开源社区），每套分 light
 - **完整主题标识**：`社区.模式`，如 `e.light`、`e.dark`
 - **驱动方式**：`<html data-o-theme="e.light">`，组件库所有 CSS 变量按此属性切换
 
-**项目初始化选社区，运行时只切 light/dark，不在六社区间切换。** 切换社区需同时更换 token CSS 引入与 store 的 `OPENDESIGN_COMMUNITY` 常量。
+**项目初始化选社区，运行时只切 light/dark，不在六社区间切换。** 切换社区的同步点见第 6 节（Nuxt 3 处、SPA 2 处）。
 
-业务代码**不直接操作** `document.documentElement.setAttribute`，统一走 Pinia store 的 `isDark`（writable computed）或 `setMode`。**`isDark` 等状态/ref/computed 必须 `storeToRefs` 解构**——直接 `const { isDark } = useThemeStore()` 会丢失响应性。
+业务代码**不直接操作** `document.documentElement.setAttribute`，统一走 `useTheme()` 暴露的 `setTheme` / `toggleTheme`——`<html>` 上的 `data-o-theme` 属性与主题 cookie 都由 `createTheme` 插件维护。
 
 ---
 
-## 2. Pinia 主题 store 设计
+## 2. `createTheme` 插件
 
-### 职责
+主题管理不使用 Pinia store，由 `@opendesign-plus/composables` 的 `createTheme` Vue 插件承担：
 
 | 职责 | 说明 |
 |------|------|
-| 默认浅色模式 | 默认 light，每次刷新回到 light |
-| DOM 同步 | 把 `data-o-theme` 属性写入 `<html>` |
-| 对外 API | `theme` / `mode` / `isDark` / `setMode` |
+| 初始化 | 读 `cookieKey` 对应 cookie；无记录则跟随系统 `prefers-color-scheme`；确定模式后写入 DOM（首次不落盘） |
+| DOM 同步 | 按当前模式把 `attributeLightValue` / `attributeDarkValue` 写到 `<html>` 的 `data-o-theme` 属性 |
+| 模式持久化 | `setTheme` 切换时按配置写 cookie（会话级，不设过期时间——浏览器重开后按初始化逻辑重定） |
+| 对外 API | install 时把 `theme` / `isLight` / `isDark` / `setTheme` / `toggleTheme` provide 给全应用，组件内用 `useTheme()` 取回 |
 
-若业务需要持久化主题偏好，可自行接入 localStorage（SPA）或 cookie（Nuxt）。
-
-### Store API 速查
-
-| 成员 | 类型 | 说明 |
-|------|------|------|
-| `theme` | `Ref<string>` | 完整主题标识，如 `e.light` |
-| `mode` | `ComputedRef<'light'\|'dark'>` | 当前明暗模式 |
-| `isDark` | `WritableComputedRef<boolean>` | 是否深色；setter 调 `setMode`，可直接用于 v-model |
-| `setMode(m)` | `(m) => void` | 设置模式 |
-
-> **`storeToRefs` 必须用**：`isDark` 等状态/ref/computed 必须 `storeToRefs` 解构才保留响应性。action（`setMode`）不需要 `storeToRefs`，直接解构即可。
->
-> ```typescript
-> // ✅ 正确：状态走 storeToRefs
-> const { isDark } = storeToRefs(useThemeStore())
-> // ✅ 正确：action 直接解构
-> const { setMode } = useThemeStore()
-> // ❌ 错误：状态直接解构丢失响应性
-> const { isDark } = useThemeStore()
-> ```
-
-### 共享常量
-
-两个版本都导出同名常量，便于 theme toggle 组件引用：
+两套模板的注册配置完全一致：
 
 ```typescript
-export const OPENDESIGN_COMMUNITY = 'e' as const   // 社区标识
-export type OpendesignMode = 'light' | 'dark'
-export type OpendesignTheme = `${typeof OPENDESIGN_COMMUNITY}.${OpendesignMode}`
-export const MODE_LIGHT = 'light' as const
-export const MODE_DARK = 'dark' as const
-export const DATA_THEME_ATTR = 'data-o-theme' as const
-```
-
----
-
-## 3. SPA 版 store（`templates/vue-spa/src/stores/theme.ts`）
-
-SPA 无 SSR/hydration 问题，DOM 同步用 `watchEffect`。
-
-```typescript
-import { defineStore } from 'pinia'
-import { computed, ref, watchEffect } from 'vue'
-
-export const OPENDESIGN_COMMUNITY = 'e' as const
-export type OpendesignMode = 'light' | 'dark'
-export type OpendesignTheme = `${typeof OPENDESIGN_COMMUNITY}.${OpendesignMode}`
-export const DATA_THEME_ATTR = 'data-o-theme' as const
-export const MODE_LIGHT = 'light' as const
-export const MODE_DARK = 'dark' as const
-
-export const useThemeStore = defineStore('opendesign-theme', () => {
-  const theme = ref<OpendesignTheme>(
-    `${OPENDESIGN_COMMUNITY}.${MODE_LIGHT}`,
-  )
-
-  const mode = computed<OpendesignMode>(
-    () => (theme.value.split('.')[1] as OpendesignMode) ?? MODE_LIGHT,
-  )
-  const isDark = computed({
-    get: () => mode.value === MODE_DARK,
-    set: (val) => setMode(val ? MODE_DARK : MODE_LIGHT),
-  })
-
-  function setMode(m: OpendesignMode) {
-    theme.value = `${OPENDESIGN_COMMUNITY}.${m}`
-  }
-
-  // DOM 同步
-  watchEffect(() => {
-    document.documentElement.setAttribute(DATA_THEME_ATTR, theme.value)
-  })
-
-  return { theme, mode, isDark, setMode }
+createTheme({
+  cookieKey: 'opendesign-theme',
+  cookieDomain: '',
+  attribute: 'data-o-theme',
+  attributeLightValue: 'e.light',
+  attributeDarkValue: 'e.dark',
 })
 ```
 
+两个易错配置：
+
+- **`attributeLightValue` / `attributeDarkValue` 必须与引入的 token 主题取值对齐**（如 `e.light` / `e.dark`）。这两个参数缺省时默认写 `light` / `dark`，而 token CSS 的选择器是 `[data-o-theme="e.light"]`——不配会导致切换后 token 不生效。
+- **`cookieKey` 与 `cookieDomain` 缺一不可**（`cookieDomain` 可传空串），缺了 `setTheme` 只改 DOM、不落盘，刷新后回退到系统偏好。
+
+**SSR 守卫在 `createTheme` 内部**：插件已做 `typeof window !== 'undefined'` 守卫，SSR 时仅 provide 符号、不执行 DOM 与 cookie 操作，因此 Nuxt 侧可以放心把插件注册成全栈插件（见第 4 节）。
+
 ---
 
-## 4. Nuxt 版 store（`templates/nuxt/app/stores/theme.ts`）
+## 3. SPA 注册（`templates/vue-spa/src/main.ts`）
 
-Nuxt 有 SSR；DOM 同步用 `useHead`（Nuxt 官方 HTML 注入通道）。
-
-> Nuxt 自动导入 `defineStore` / `ref` / `computed` / `useHead`，下方代码为自包含写法（显式 import 也合法，template 中省略 import 依赖自动导入）。
+SPA 在入口 `main.ts` 注册插件（与 Pinia、Router 同级）：
 
 ```typescript
-// Nuxt 自动导入 defineStore / ref / computed / useHead，无需显式 import
-// 下方为自包含写法（显式 import 也合法），实际脚手架代码省略了这些 import
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import { createTheme } from '@opendesign-plus/composables'
+import App from './App.vue'
+import router from './router'
 
-export const OPENDESIGN_COMMUNITY = 'e' as const
-export type OpendesignMode = 'light' | 'dark'
-export type OpendesignTheme = `${typeof OPENDESIGN_COMMUNITY}.${OpendesignMode}`
-export const DATA_THEME_ATTR = 'data-o-theme' as const
-export const MODE_LIGHT = 'light' as const
-export const MODE_DARK = 'dark' as const
+// ……样式引入（顺序见 getting-started.md「样式引入顺序」红线）……
 
-export const useThemeStore = defineStore('opendesign-theme', () => {
-  const theme = ref<OpendesignTheme>(
-    `${OPENDESIGN_COMMUNITY}.${MODE_LIGHT}`,
-  )
+const app = createApp(App)
 
-  const mode = computed<OpendesignMode>(
-    () => (theme.value.split('.')[1] as OpendesignMode) ?? MODE_LIGHT,
-  )
-  const isDark = computed({
-    get: () => mode.value === MODE_DARK,
-    set: (val) => setMode(val ? MODE_DARK : MODE_LIGHT),
-  })
+app.use(createPinia())
+app.use(router)
 
-  function setMode(m: OpendesignMode) {
-    theme.value = `${OPENDESIGN_COMMUNITY}.${m}`
-  }
+// —— 主题初始化（createTheme 管理 data-o-theme 属性 + cookie 持久化）——
+// attributeLightValue / attributeDarkValue 与 Token CSS 的 data-o-theme 值对齐
+app.use(createTheme({
+  cookieKey: 'opendesign-theme',
+  cookieDomain: '',
+  attribute: 'data-o-theme',
+  attributeLightValue: 'e.light',
+  attributeDarkValue: 'e.dark',
+}))
 
-  // DOM 同步：useHead 设置 htmlAttrs（ref 本身就是响应式的，直接传入即可）
-  useHead({
-    htmlAttrs: {
-      [DATA_THEME_ATTR]: theme,
-    },
-  })
+app.mount('#app')
+```
 
-  return { theme, mode, isDark, setMode }
+> SPA 模板同时在 `main.ts` 注册 `v-analytics` 埋点指令（no-op 实现）——`@opendesign-plus/components` 的 `OHeader` 内部 `resolveDirective('analytics')` 需要该指令已注册，缺了会报 `Failed to resolve directive: analytics` 警告。
+
+---
+
+## 4. Nuxt 注册（`templates/nuxt/app/plugins/theme.ts` 全栈插件）
+
+Nuxt 把插件注册放进 `app/plugins/theme.ts`（**不带 `.client` 后缀的全栈插件**）：
+
+```typescript
+// app/plugins/theme.ts
+import { createTheme } from '@opendesign-plus/composables'
+
+export default defineNuxtPlugin((nuxtApp) => {
+  nuxtApp.vueApp.use(createTheme({
+    cookieKey: 'opendesign-theme',
+    cookieDomain: '',
+    attribute: 'data-o-theme',
+    attributeLightValue: 'e.light',
+    attributeDarkValue: 'e.dark',
+  }))
 })
 ```
 
-### Nuxt hydration 处理
+### 为什么是全栈插件而不是 `.client`
 
+主题插件曾用 `theme.client.ts`（仅客户端），结果 SSR 渲染时 `useTheme()` 找不到 inject 符号、控制台告警。改成全栈插件后，SSR 期间 `createTheme` 也完成 provide（内部 SSR 守卫保证不碰 DOM），客户端 hydrate 后再接管 DOM 属性与 cookie 读写。
 
+### SSR 默认主题：`app.vue` 的 `useHead`
 
----
+SSR 期间 `createTheme` 不写 DOM，`data-o-theme` 的初始值由 `app.vue` 的 `useHead` 提供，与客户端 `createTheme` 初始值对齐、避免 hydration 不匹配：
 
-## 5. 社区切换
+```typescript
+// app/app.vue（节选）
+useHead({
+  htmlAttrs: {
+    'data-o-theme': 'e.light',
+  },
+})
+```
 
-切换社区（如从 openEuler `e` 换到 Ascend `a`）需要同步修改**两处**：
+### `OPlusConfigProvider` 接线
 
-1. **token CSS 引入**（`main.ts` / `nuxt.config.ts`）：`e.light.token.css` → `a.light.token.css`，dark 同理
-2. **store 常量**：`OPENDESIGN_COMMUNITY = 'e'` → `'a'`
-
-> 不在六社区间运行时切换——每套主题的色板、圆角、字体都不同，运行时切换会导致整站视觉跳变。
-
----
-
-## 6. ThemeToggle 组件
-
-使用 OSwitch 组件实现主题切换，滑块内嵌太阳/月亮图标，右侧标签也用图标表示目标模式。样式仅覆盖 `--switch-color`，其余由 OSwitch 自带 token 处理：
+`@opendesign-plus` 的 `OHeader` / `OFooter` 等站点级组件需要一个 locale/theme 上下文：根组件用 `OPlusConfigProvider` 包裹，`:theme` 接入 `useTheme()` 的当前主题。Nuxt 在 `app.vue`、SPA 在 `App.vue`，写法一致：
 
 ```vue
 <script setup lang="ts">
-import { OSwitch, OIconSun, OIconMoon } from '@opensig/opendesign'
-import { storeToRefs } from 'pinia'  // Nuxt 通过 @pinia/nuxt 自动导入，可省略此行
-import { useThemeStore } from '@/stores/theme'  // Nuxt 自动导入，可省略此行
-const { isDark } = storeToRefs(useThemeStore())
+import { OPlusConfigProvider } from '@opendesign-plus/components'
+import { useTheme } from '@opendesign-plus/composables'
+
+const { theme } = useTheme()
 </script>
 
 <template>
-  <!-- checked=false → light, unchecked=true → dark：checked=ON=开灯=浅色 -->
-  <OSwitch
-    class="theme-toggle"
-    v-model="isDark"
-    :checked-value="false"
-    :unchecked-value="true"
-  >
-    <template #inactive><OIconMoon /></template>
-    <template #active><OIconSun /></template>
-    <template #off><OIconSun /></template>
-    <template #on><OIconMoon /></template>
-  </OSwitch>
+  <OPlusConfigProvider :theme="theme">
+    <!-- Nuxt：NuxtLayout + NuxtPage；SPA：DefaultLayout + RouterView -->
+  </OPlusConfigProvider>
 </template>
-
-<style lang="scss" scoped>
-.theme-toggle {
-  --switch-color: var(--o-color-info4);
-}
-</style>
 ```
 
-> `OSwitch` 的 `--switch-color` 覆盖无需 `:deep`，直接在样式块中设置即可。详见 [switch.style.md](../opendesign-components/references/switch.style.md) 的「可覆盖的 CSS 变量」章节。
->
-> `isDark` 是 store 的 writable computed，getter 读取当前模式，setter 调用 `setMode`。**必须通过 `storeToRefs` 解构**——直接 `const { isDark } = useThemeStore()` 会丢失响应性，v-model 绑定失效。
->
-> **`checked-value="false"` `unchecked-value="true"`**：`isDark=true` 表示深色，但 OSwitch 默认 checked=true 表示"ON/开启"。主题切换的语义是"ON=开灯=浅色，OFF=关灯=深色"，所以需要反转——checked 对应 `isDark=false`（浅色），unchecked 对应 `isDark=true`（深色）。
+---
+
+## 5. `useTheme()` 与 `OHeaderTheme` 主题开关
+
+### `useTheme()` API 速查
+
+| 成员 | 类型 | 说明 |
+|------|------|------|
+| `theme` | 当前模式的响应式引用 | 取值 `'light'` / `'dark'` |
+| `isLight` / `isDark` | computed | 当前是否浅色 / 深色 |
+| `setTheme(theme)` | `(theme, storage?) => void` | 设置模式；`storage` 为 true 且 cookie 配置齐全时落盘 |
+| `toggleTheme()` | `() => void` | 在 light / dark 间翻转 |
+
+在任意组件中调用（须在 `createTheme` 安装之后，否则控制台告警且注入为空）：
+
+```typescript
+import { useTheme } from '@opendesign-plus/composables'
+const { theme, isDark, setTheme, toggleTheme } = useTheme()
+```
+
+> ⚠️ `@opendesign-plus/components` 内部也导出一个同名 `useTheme`（读 `OPlusConfigProvider` 注入、管代码高亮主题），与本文这份**不是同一个函数**。页面明暗切换、`data-o-theme`、cookie 一律走 `@opendesign-plus/composables` 这份。
+
+### `OHeaderTheme`：Header 上的主题开关
+
+主题开关 UI 不再是独立的 `ThemeToggle.vue`（OSwitch），由 `@opendesign-plus/components` 的 `OHeaderTheme` 承担，放进 `OHeader` 的 `#toolbar`（桌面端）或 `OHeaderMobile` 的 `#tool`（移动端）slot。它是受控组件：`:theme` 传入当前模式、`@change` 回调里调 `setTheme`。以脚手架 `AppHeader.vue` 为例（节选）：
+
+```vue
+<script setup lang="ts">
+import { OHeader, OHeaderMobile, OHeaderTheme } from '@opendesign-plus/components'
+import { useTheme } from '@opendesign-plus/composables'
+
+const { theme, setTheme } = useTheme()
+
+const onChangeTheme = (val: string) => {
+  setTheme(val as 'light' | 'dark')
+}
+</script>
+
+<template>
+  <OHeader :logo="logoUrl" :nav-data="navData" :active-index="activeIndex"
+    community="OpenDesign" @go-home="goHome" @handle-click="handleNavClick">
+    <template #toolbar>
+      <OHeaderTheme type="common" :theme="theme" @change="onChangeTheme" />
+    </template>
+  </OHeader>
+</template>
+```
+
+`OHeader` / `OHeaderMobile` / `OHeaderTheme` 的完整 props、events 与形态切换见 opendesign-plus 技能，本页不重复。
+
+---
+
+## 6. 社区切换
+
+切换社区（如从 openEuler `e` 换到 Ascend `a`）需要同步修改的引入点与配置点：
+
+**Nuxt（3 处）**：
+
+1. `nuxt.config.ts` 的 token CSS 引入：`e.light.token.css` → `a.light.token.css`，dark 同理
+2. `app/plugins/theme.ts` 的 `attributeLightValue` / `attributeDarkValue`：`e.light` / `e.dark` → `a.light` / `a.dark`
+3. `app/app.vue` 的 `useHead` 默认 `data-o-theme` 值：`e.light` → `a.light`
+
+**Vite SPA（2 处）**：
+
+1. `src/main.ts` 的 token CSS 引入
+2. `src/main.ts` 的 `createTheme` 的 `attributeLightValue` / `attributeDarkValue`
+
+> 不在六社区间运行时切换——每套主题的色板、圆角、字体都不同，运行时切换会导致整站视觉跳变。
 
 ---
 
@@ -219,5 +218,12 @@ const { isDark } = storeToRefs(useThemeStore())
 
 | 坑 | 现象 | 修正 |
 |----|------|------|
-| Nuxt `useHead` 的 `htmlAttrs` 用静态值 | 客户端切换主题后不更新 | 传入 `ref`（响应式引用自动追踪，无需手动 `computed`） |
-| 改社区只改了 store 常量 | token CSS 还是旧社区，视觉错乱 | 两处同步：token CSS + store 常量 |
+| `attributeLightValue` / `attributeDarkValue` 缺省或配成 `light` / `dark` | 切换后 token 不生效（token 选择器是 `[data-o-theme="e.light"]`） | 与引入的 token 主题取值对齐（`e.light` / `e.dark`） |
+| `cookieKey` / `cookieDomain` 缺一 | `setTheme` 只改 DOM 不落盘，刷新后回退（初始化按 cookie → 系统偏好重定） | 两参都传（`cookieDomain` 可传空串） |
+| 改社区只改了 token CSS 引入 | `createTheme` 属性值还是旧社区，切 dark 后 token 选择器不命中 | 按第 6 节同步全部同步点（Nuxt 3 处 / SPA 2 处） |
+| Nuxt 主题插件用 `theme.client.ts`（仅客户端） | SSR 渲染时 `useTheme()` 报 inject 符号未找到警告 | 用全栈 `plugins/theme.ts`，`createTheme` 内部自带 SSR 守卫 |
+| 用了组件包的同名 `useTheme` | 主题切换不落 `data-o-theme` / cookie | 明暗切换一律用 `@opendesign-plus/composables` 的 `useTheme` |
+
+---
+
+> 本页 API 行为以脚手架所钉版本为准：`@opendesign-plus/components@0.0.1-rc.62` + `@opendesign-plus/composables@0.0.1-rc.10`。

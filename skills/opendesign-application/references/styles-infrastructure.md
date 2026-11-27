@@ -107,11 +107,13 @@ export default defineNuxtConfig({
     '#icons': fileURLToPath(new URL('./app/icon-components', import.meta.url)),
   },
   css: [
+    // 顺序红线：Reset → Token → 字体 → 组件库样式 → @opendesign-plus 组件样式 → 全局样式
     '~/assets/styles/reset.scss',
     '@opensig/opendesign-token/themes/e.light.token.css',
     '@opensig/opendesign-token/themes/e.dark.token.css',
     '@opensig/opendesign-token/fonts/font-harmony.css',
-    '@opensig/opendesign/es/index.css',
+    '@opensig/opendesign/es/theme/openeuler/index.css',
+    '@opendesign-plus/components/styles',
     '~/assets/styles/global.scss',
   ],
   vite: {
@@ -337,7 +339,7 @@ OpenDesign 组件的根类（如 `.o-input`、`.o-select`）渲染在 scoped 边
 }
 ```
 
-> `--form-item-main-box-width-*` 由 OForm 组件提供，绑定到 `--o-r-grid-*`，在各断点自动缩放。详见 [`../opendesign-components/SKILL.md`](../opendesign-components/SKILL.md) 的 OForm 章节。
+> `--form-item-main-box-width-*` 由 OForm 组件提供，绑定到 `--o-r-grid-*`，在各断点自动缩放。详见 [`../../opendesign-components/SKILL.md`](../../opendesign-components/SKILL.md) 的 OForm 章节。
 
 > **为什么放全局而非 scoped**：scoped 样式无法穿透组件根类（`.o-input` 是 OInput 组件内部的类），而 `:deep(.o-input)` 被红线禁止。全局 CSS 文件中的 `.o-form .o-input` 是渲染类规则，能正常命中。
 

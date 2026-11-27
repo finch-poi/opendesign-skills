@@ -2,7 +2,7 @@
 
 # 编码约定与 Code Review 检查清单
 
-本页是 OpenDesign 工程化落地的**应用层编码约定**，并给出 code review 时检视 OpenDesign 用法的完整清单。与 [`../opendesign-codegen/references/engineering-rules.md`](../opendesign-codegen/references/engineering-rules.md) 互补——那里面向设计师直出 SFC，这里面向工程项目的日常开发与 review。
+本页是 OpenDesign 工程化落地的**应用层编码约定**，并给出 code review 时检视 OpenDesign 用法的完整清单。与 [`../../opendesign-codegen/references/engineering-rules.md`](../../opendesign-codegen/references/engineering-rules.md) 互补——那里面向设计师直出 SFC，这里面向工程项目的日常开发与 review。
 
 ---
 
@@ -22,7 +22,7 @@
 <input v-model="form.name" placeholder="请输入" />
 ```
 
-组件 API 查 [`../opendesign-components/SKILL.md`](../opendesign-components/SKILL.md)。
+组件 API 查 [`../../opendesign-components/SKILL.md`](../../opendesign-components/SKILL.md)。
 
 ### 1.2 Token 优先
 
@@ -57,7 +57,7 @@ color: var(--o-grey-14);
 background: var(--o-kleinblue-6);
 ```
 
-token 变量名查 [`../opendesign-tokens/SKILL.md`](../opendesign-tokens/SKILL.md)。写完含 `var(--o-*)` 的样式后，用 Token CLI 扫描验证存在性（`node skills/opendesign-tokens/scripts/bin.mjs scan <file> --theme <主题> --strict`），避免拼写错误或捏造的 token 溜进代码。
+token 变量名查 [`../../opendesign-tokens/SKILL.md`](../../opendesign-tokens/SKILL.md)。写完含 `var(--o-*)` 的样式后，用 Token CLI 扫描验证存在性（`node skills/opendesign-tokens/scripts/bin.mjs scan <file> --theme <主题> --strict`），避免拼写错误或捏造的 token 溜进代码。
 
 ### 1.3 `:deep` 禁令
 
@@ -189,8 +189,8 @@ code review 时遇到 OpenDesign 相关调用，按下表逐项检视：
 
 | 检视项 | 合规 | 违规信号 |
 |--------|------|---------|
-| 引入顺序 | Reset → Token → 字体 → 组件样式 → 全局样式 | 组件样式在 Token 之前；Reset 缺失或在 Token 之后 |
-| 社区 token 文件 | 与 `OPENDESIGN_COMMUNITY` 常量一致 | 引入 `e.*.token.css` 但常量是 `'a'` |
+| 引入顺序 | Reset → Token → 字体 → 组件样式 → @opendesign-plus 组件样式 → 全局样式 | 组件样式在 Token 之前；Reset 缺失或在 Token 之后 |
+| 社区 token 文件 | 与 `createTheme` 的 `attributeLightValue` / `attributeDarkValue` 取值一致 | 引入 `e.*.token.css` 但 `createTheme` 配的是 `a.light` / `a.dark` |
 | 字体引入 | 在组件样式之前 | 字体在组件样式之后 |
 
 ### 3.2 组件用法
@@ -411,7 +411,7 @@ const { isPhonePadSize, isPhonePad } = useScreen()
 <OForm :label-position="isPhonePadSize ? 'top' : 'left'" />
 
 // ✅ 修正方式三：slot 内容替换
-<OSwitch v-model="isDark">
+<OSwitch v-model="checked">
   <template #inactive><OIconMoon /></template>
   <template #active><OIconSun /></template>
 </OSwitch>
@@ -463,7 +463,7 @@ code review 时可用正则快速扫描违规信号：
 | 硬编码 px 字号 | `font-size:\s*\d+px` |
 | 裸 `:hover` | `(?<!@include )&:hover|(?<!@include ):hover`（粗略） |
 | 原生 button | `<button` （在 `.vue` template） |
-| Pinia 解构丢响应 | `const \{ isDark \} = useThemeStore` （不含 `storeToRefs`）— 需读取主题状态时 |
+| 主题切换绕过插件 | `documentElement\.setAttribute\(\S*data-o-theme` （应走 `useTheme()` 的 `setTheme` / `toggleTheme`） |
 | 裸 matchMedia | `window\.matchMedia` （在 `.vue` script，排除 useScreen 内部） |
 | 裸 innerWidth | `window\.innerWidth` （在 `.vue` script） |
 | 硬编码字重 | `font-weight:\s*(600|700|bold)` （在 `.vue` / `.scss`，排除 `var(--o-font_weight-*)`） |

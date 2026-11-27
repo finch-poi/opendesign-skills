@@ -16,8 +16,7 @@ vue-spa/
 ├── tsconfig.json / tsconfig.app.json / tsconfig.node.json
 ├── env.d.ts
 ├── .vscode/
-│   ├── extensions.json
-│   └── settings.json           ← 文件嵌套（fileNesting）配置
+│   └── extensions.json         ← 推荐扩展（settings.json 文件嵌套配置可自行添加）
 ├── public/
 │   └── favicon.ico
 ├── icons/
@@ -27,30 +26,35 @@ vue-spa/
 │       ├── stroke/             ← 单色描边图标
 │       └── color/              ← 多色图标
 └── src/
-    ├── App.vue                 ← 应用入口（useThemeStore 初始化 + DefaultLayout 包裹页面）
-    ├── main.ts                 ← 入口（createApp + Pinia + 样式引入 + initRound 注释提示）
+    ├── App.vue                 ← 应用入口（OPlusConfigProvider 包裹 + RouterView 注入，骨架由 DefaultLayout 承担）
+    ├── main.ts                 ← 入口（createApp + Pinia + Router + createTheme + v-analytics 指令 + 样式引入）
+    ├── router/
+    │   └── index.ts            ← vue-router 配置（createWebHistory + 懒加载）
     ├── layouts/
     │   └── DefaultLayout.vue   ← 默认布局（AppHeader + slot + AppFooter）
     ├── pages/
-    │   └── HomePage.vue        ← 首页楼层内容编排
+    │   ├── HomePage.vue        ← 首页楼层内容编排
+    │   └── AboutPage.vue       ← 关于页
+    ├── data/
+    │   ├── nav.ts              ← OHeader 导航数据
+    │   └── footer.ts           ← OFooter 页脚数据
     ├── assets/
+    │   ├── logo.png / logo-dark.png   ← Header Logo（跟随主题切换）
     │   └── styles/
+    │       ├── reset.scss
     │       ├── global.scss
     │       └── mixin/
     │           ├── common.scss
     │           ├── font.scss
     │           └── screen.scss
     ├── components/             ← 业务组件（显式 import）
-    │   ├── AppHeader.vue        ← 导航栏（含 brand / actions slot）
-    │   ├── AppFooter.vue        ← 页脚（含 default slot）
+    │   ├── AppHeader.vue        ← 导航栏（OHeader/OHeaderMobile + OHeaderTheme 主题开关）
+    │   ├── AppFooter.vue        ← 页脚（OFooter 深色页脚）
     │   ├── AppSection.vue       ← 楼层容器（消费设计令牌）
-    │   ├── ThemeToggle.vue
     │   ├── ScreenDetector.vue   ← useScreen() composable + in-dark + hover mixin 示范
     │   ├── TokenPalette.vue
     │   └── ...
-    ├── icon-components/        ← gen:icon 输出（git 忽略，勿提交）
-    └── stores/
-        └── theme.ts            ← 主题 store（默认 light + watchEffect）
+    └── icon-components/        ← gen:icon 输出（git 忽略，勿提交）
 ```
 
 ---
@@ -69,28 +73,34 @@ nuxt/
 │       ├── stroke/             ← 单色描边图标
 │       └── color/              ← 多色图标
 └── app/
-    ├── app.vue                 ← 应用入口编排（NuxtLayout + NuxtPage）
+    ├── app.vue                 ← 应用入口编排（OPlusConfigProvider + useHead 设 SSR 默认主题 + NuxtLayout/NuxtPage）
+    ├── plugins/
+    │   ├── theme.ts            ← createTheme 主题插件（SSR + 客户端全栈插件）
+    │   └── opendesign-plus.ts  ← v-analytics 埋点指令注册
     ├── layouts/
     │   └── default.vue         ← 默认布局（AppHeader + slot + AppFooter）
     ├── pages/
-    │   └── index.vue           ← 首页楼层内容编排
+    │   ├── index.vue           ← 首页楼层内容编排
+    │   └── about.vue           ← 关于页
+    ├── data/
+    │   ├── nav.ts              ← OHeader 导航数据
+    │   └── footer.ts           ← OFooter 页脚数据
     ├── assets/
+    │   ├── logo.png / logo-dark.png   ← Header Logo（跟随主题切换）
     │   └── styles/
+    │       ├── reset.scss
     │       ├── global.scss
     │       └── mixin/
     │           ├── common.scss
     │           ├── font.scss
     │           └── screen.scss
     ├── components/             ← 业务组件（Nuxt 自动导入，无需 import）
-    │   ├── AppHeader.vue        ← 导航栏（含 brand / actions slot）
-    │   ├── AppFooter.vue        ← 页脚（含 default slot）
+    │   ├── AppHeader.vue        ← 导航栏（OHeader/OHeaderMobile + OHeaderTheme 主题开关）
+    │   ├── AppFooter.vue        ← 页脚（OFooter 深色页脚）
     │   ├── AppSection.vue       ← 楼层容器（消费设计令牌）
-    │   ├── ThemeToggle.vue
     │   ├── ScreenDetector.vue   ← useScreen() + in-dark + hover + ClientOnly 示范
     │   └── ...
-    ├── icon-components/        ← gen:icon 输出（git 忽略，勿提交）
-    └── stores/
-        └── theme.ts            ← 主题 store（默认 light + useHead）
+    └── icon-components/        ← gen:icon 输出（git 忽略，勿提交）
 ```
 
 > Nuxt 4 把应用代码放在 `app/` 子目录下（区别于 Nuxt 3 的根目录）。`.nuxt/` 是生成目录，不提交。
@@ -110,8 +120,8 @@ nuxt/
 | **Pinia 注册** | `main.ts` 中 `app.use(createPinia())` | `@pinia/nuxt` 模块自动注册 |
 | **组件导入** | 显式 `import` | 自动导入（`components/` 下的组件无需 import） |
 | **VueUse** | `@vueuse/core`（显式 import） | `@vueuse/nuxt` 模块（自动导入 composables） |
-| **DOM 同步** | `watchEffect` + `document.setAttribute` | `useHead` 的 `htmlAttrs`（ref） |
-| **系统偏好检测** | 无（默认 light，不跟随系统） | 无（默认 light，不跟随系统） |
+| **主题 DOM 同步** | `createTheme` 插件统一维护（`src/main.ts` 注册） | `createTheme` 插件统一维护（`app/plugins/theme.ts` 全栈插件，SSR 默认值由 `app.vue` 的 `useHead` 提供） |
+| **主题初始化** | `createTheme` 无 cookie 时跟随系统 `prefers-color-scheme` | 同左（`createTheme` 行为一致，SSR 期间不操作 DOM） |
 | **hydration** | 无（纯客户端） | 有（需处理 SSR/客户端不匹配） |
 | **SSR 安全** | 不需要 | `import.meta.client` 守卫、`<ClientOnly>`、避免 `window`/`matchMedia` 在服务端调用 |
 | **`useScreen()`** | 直接调用，无 hydration 问题 | 需 `<ClientOnly>` 包裹含 `v-if` 条件渲染的部分 |
@@ -140,17 +150,17 @@ nuxt/
 
 | 需要改的 | 从 | 到 |
 |---------|-----|-----|
-| DOM 同步 | `watchEffect` + `setAttribute` | `useHead` 的 `htmlAttrs`（ref） |
+| 主题插件 | `src/main.ts` 中 `app.use(createTheme)` | `app/plugins/theme.ts` 全栈插件（`app.vue` 的 `useHead` 设默认值） |
 | 样式引入 | `main.ts` import | `nuxt.config.ts` css 数组 |
 | 路径别名 | `@` → `./src` | `~@` → `app/` |
 | 组件 import | 显式 | 自动导入（可删除 import 语句） |
 | Pinia 注册 | `app.use(createPinia())` | `@pinia/nuxt` 模块 |
 
-> 迁移时先复制 `app/assets/styles/`（mixin + global.scss）与 `components/`，再改 store 与 plugin，最后改入口配置。
+> 迁移时先复制 `app/assets/styles/`（mixin + global.scss）与 `components/`，再把 `main.ts` 的 `createTheme` 注册挪进 `app/plugins/theme.ts`（`app.vue` 补 `useHead` 默认主题），最后改入口配置。
 
 ---
 
-## 6. `.vscode/settings.json`（Vite SPA 脚手架已配）
+## 6. `.vscode/settings.json`（可参照配置）
 
 ```json
 {
@@ -163,4 +173,4 @@ nuxt/
 }
 ```
 
-文件嵌套让资源管理器更整洁——配置文件折叠到主文件下。Nuxt 项目可参照配置。
+文件嵌套让资源管理器更整洁——配置文件折叠到主文件下。两套脚手架目前仅含 `extensions.json`，上述 settings.json 可按需自行添加。
