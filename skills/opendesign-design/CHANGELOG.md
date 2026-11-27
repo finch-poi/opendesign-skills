@@ -6,6 +6,11 @@
 
 ---
 
+## 2026-11-27
+
+### 更新
+- `SKILL.md` 开篇产物说明补跨技能路径引用：本 skill 产手写 HTML 设计原型；其中整站导航 / 页脚 / Cookie 提示要以真实站点级组件渲染、且项目已使用或确需 OpenDesignPlus 时，经 [`../opendesign-codegen/SKILL.md`](../opendesign-codegen/SKILL.md) 再走 [`../opendesign-plus/SKILL.md`](../opendesign-plus/SKILL.md) 的单文件加载清单。
+
 ## 2026-11-17
 
 ### 新增

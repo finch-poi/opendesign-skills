@@ -6,6 +6,11 @@
 
 ---
 
+## 2026-11-27
+
+### 更新
+- 「优先使用 OpenDesign 生态」原则补生态边界消歧：本库覆盖**通用组件**（搭页面内容）；承担整站骨架的**站点级组件**（OHeader / OHeaderMobile / OFooter / OCookieNotice 及导航工具项）属 OpenDesignPlus 生态，见 [`../opendesign-plus/SKILL.md`](../opendesign-plus/SKILL.md)——需要整站导航 / 页脚 / Cookie 提示、且项目已使用或确需 OpenDesignPlus 时去那边查，不在本库找同类组件，也不手写实现绕过。
+
 ## 2026-10-30
 
 组件库基线由 v1.2.7-sp1 升级至 **v1.2.7-sp3**（同时包含 1.2.5-sp5 全部修复与 1.2.7-sp2 修复），SKILL.md 版本标注与 ReleaseNote 链接同步更新。

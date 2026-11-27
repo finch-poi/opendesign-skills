@@ -1,7 +1,7 @@
 ---
 name: opendesign-components
 description: OpenDesign 组件库使用指南。当需要使用 OpenDesign Vue 组件库快速搭建页面时使用此 skill。支持所有 OpenDesign 组件（48 个），包括按钮、表单、表格、对话框、卡片、图标、滑块、步骤条、轻提示等常用 UI 组件。使用场景：(1) 使用 OpenDesign 组件构建 Vue 页面，(2) 查找组件使用方法和属性说明，(3) 获取组件代码示例
-last_update: 2026-10-30
+last_update: 2026-11-27
 ---
 
 # OpenDesign 组件库使用指南
@@ -151,6 +151,8 @@ import { OButton, OInput, OCard } from '@opensig/opendesign';
 ```
 
 > **核心精神**：不要在已有轮子的情况下重新造轮子。OpenDesign 组件经过响应式、无障碍、多主题的完整打磨，自行实现同等功能的成本远高于学习组件 API 的成本。
+
+> **生态边界**：本库覆盖**通用组件**（搭页面内容）；承担整站骨架的**站点级组件**（OHeader / OHeaderMobile / OFooter / OCookieNotice 及导航工具项）属 OpenDesignPlus 生态，见 [`../opendesign-plus/SKILL.md`](../opendesign-plus/SKILL.md)。需要整站导航 / 页脚 / Cookie 提示、且项目已使用或确需 OpenDesignPlus 时，去那边查——不要在本库里找同类组件，也不要手写实现绕过。
 
 ---
 

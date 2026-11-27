@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-11-27
+
+### 更新
+- 补交叉引用：`SKILL.md` 顶部「不重复 Token 表与组件 API，按需链接」清单与适用前提入口二各加一条到 [`../opendesign-plus/SKILL.md`](../opendesign-plus/SKILL.md) 的**条件路由**——页面需要站点级组件（OHeader / OFooter / OCookieNotice 等承担整站骨架的组件）、且项目已使用或确需 OpenDesignPlus 时，这些组件的加载链不在本 skill 的通用组件清单内，见 opendesign-plus 的单文件加载清单；前提不成立时按目标站点实际结构手写还原，不默认套用。
+- `references/standalone-rendering.md` 前提段末与 `references/page-structure.md` 站点框架条款补同一前提的交叉引用（站点级组件的链在 opendesign-plus，不在本文件）。
+
 ## 2026-10-15
 
 ### 新增
