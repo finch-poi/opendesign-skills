@@ -339,7 +339,7 @@ OpenDesign 组件的根类（如 `.o-input`、`.o-select`）渲染在 scoped 边
 }
 ```
 
-> `--form-item-main-box-width-*` 由 OForm 组件提供，绑定到 `--o-r-grid-*`，在各断点自动缩放。详见 [`../opendesign-components/SKILL.md`](../opendesign-components/SKILL.md) 的 OForm 章节。
+> `--form-item-main-box-width-*` 由 OForm 组件提供，绑定到 `--o-r-grid-*`，在各断点自动缩放。详见 [`../../opendesign-components/SKILL.md`](../../opendesign-components/SKILL.md) 的 OForm 章节。
 
 > **为什么放全局而非 scoped**：scoped 样式无法穿透组件根类（`.o-input` 是 OInput 组件内部的类），而 `:deep(.o-input)` 被红线禁止。全局 CSS 文件中的 `.o-form .o-input` 是渲染类规则，能正常命中。
 

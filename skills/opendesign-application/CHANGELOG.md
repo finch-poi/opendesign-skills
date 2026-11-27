@@ -15,6 +15,7 @@
 - 主题相关文档与 2026-08-10 模板迁移（提交 6fb7f3f）对齐：SKILL.md 红线与 Code Review 速查、theme-system.md、getting-started.md、project-layout.md、styles-infrastructure.md、conventions.md 中残留的旧方案表述——Pinia 主题 store（`useThemeStore` / `setMode` / writable computed `isDark` / `storeToRefs` 解构）、ThemeToggle 组件（OSwitch）、`OPENDESIGN_COMMUNITY` 常量、四步样式引入——全部更新为模板现行口径：`createTheme` 插件注册（SPA 在 `main.ts`、Nuxt 在 `plugins/theme.ts` 全栈插件）+ `useTheme()`（`theme` / `isLight` / `isDark` / `setTheme` / `toggleTheme`）、`app.vue` 的 `useHead` 设 SSR 默认 `data-o-theme="e.light"`、`OHeaderTheme` 开关、`OPlusConfigProvider` `:theme` 接线、五步样式引入（补 `@opendesign-plus/components/styles`）。
 - theme-system.md 全文改写为 `createTheme` + `useTheme()` 新方案（含 SSR 守卫机制、初始化行为、常见坑）；文档 API 描述以模板所钉版本为基线：`@opendesign-plus/components@0.0.1-rc.62` + `@opendesign-plus/composables@0.0.1-rc.10`。
 - project-layout.md 目录树同步模板实际文件：移除 `stores/theme.ts` 与 `components/ThemeToggle.vue`，补 `data/nav.ts`、`data/footer.ts`、`plugins/theme.ts`、`plugins/opendesign-plus.ts`、`router/index.ts`、About 页、Logo PNG 资源；差异对照表与迁移表同步主题插件注册差异。
+- conventions.md（3 处）与 styles-infrastructure.md（1 处）的跨 skill 相对链接层级修正：`../opendesign-*/` 改为 `../../opendesign-*/`——references/ 下的页面需上两级才到 `skills/`，原写法解析到本 skill 目录内不存在的路径，点击即断链。
 
 ---
 

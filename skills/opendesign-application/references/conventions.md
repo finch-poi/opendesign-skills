@@ -2,7 +2,7 @@
 
 # 编码约定与 Code Review 检查清单
 
-本页是 OpenDesign 工程化落地的**应用层编码约定**，并给出 code review 时检视 OpenDesign 用法的完整清单。与 [`../opendesign-codegen/references/engineering-rules.md`](../opendesign-codegen/references/engineering-rules.md) 互补——那里面向设计师直出 SFC，这里面向工程项目的日常开发与 review。
+本页是 OpenDesign 工程化落地的**应用层编码约定**，并给出 code review 时检视 OpenDesign 用法的完整清单。与 [`../../opendesign-codegen/references/engineering-rules.md`](../../opendesign-codegen/references/engineering-rules.md) 互补——那里面向设计师直出 SFC，这里面向工程项目的日常开发与 review。
 
 ---
 
@@ -22,7 +22,7 @@
 <input v-model="form.name" placeholder="请输入" />
 ```
 
-组件 API 查 [`../opendesign-components/SKILL.md`](../opendesign-components/SKILL.md)。
+组件 API 查 [`../../opendesign-components/SKILL.md`](../../opendesign-components/SKILL.md)。
 
 ### 1.2 Token 优先
 
@@ -57,7 +57,7 @@ color: var(--o-grey-14);
 background: var(--o-kleinblue-6);
 ```
 
-token 变量名查 [`../opendesign-tokens/SKILL.md`](../opendesign-tokens/SKILL.md)。写完含 `var(--o-*)` 的样式后，用 Token CLI 扫描验证存在性（`node skills/opendesign-tokens/scripts/bin.mjs scan <file> --theme <主题> --strict`），避免拼写错误或捏造的 token 溜进代码。
+token 变量名查 [`../../opendesign-tokens/SKILL.md`](../../opendesign-tokens/SKILL.md)。写完含 `var(--o-*)` 的样式后，用 Token CLI 扫描验证存在性（`node skills/opendesign-tokens/scripts/bin.mjs scan <file> --theme <主题> --strict`），避免拼写错误或捏造的 token 溜进代码。
 
 ### 1.3 `:deep` 禁令
 
