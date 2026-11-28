@@ -11,7 +11,7 @@
 1. 帮助开发者使用 OpenDesign 组件库搭建 Vue 页面
 2. 帮助开发者配置和使用构建工具
 3. 支持通过 **Pixso MCP** 从设计稿自动识别组件并生成代码
-4. 支持在 Pixso 中按 OpenDesign 规范生产设计稿（Symbol 实例化、Token 应用、栅格规范）
+4. 支持按 OpenDesign 规范生产 HTML 设计原型（27 组件设计规范 + 7 楼层模板 + Token 硬约束）
 
 ## 仓库结构
 

@@ -22,7 +22,7 @@ pnpx skills add https://atomgit.com/openeuler/opendesign-skills.git --skill open
 pnpx skills add https://atomgit.com/openeuler/opendesign-skills.git --skill opendesign-plus
 ```
 
-> opendesign-application 指导工程化集成与脚手架起手；opendesign-components / scripts / tokens 生产 Vue 代码；opendesign-design 生产 Pixso 设计稿；opendesign-codegen 让 AI 从设计意图直出合规的 Vue+OpenDesign 代码（面向设计师）；opendesign-plus 覆盖承担整站框架的站点级组件（站点导航 / 页脚 / Cookie 合规提示）与配套组合式函数，含单文件 HTML 直接渲染的加载清单。各 skill 互补，可按需安装。
+> opendesign-application 指导工程化集成与脚手架起手；opendesign-components / scripts / tokens 生产 Vue 代码；opendesign-design 生产 HTML 设计原型；opendesign-codegen 让 AI 从设计意图直出合规的 Vue+OpenDesign 代码（面向设计师）；opendesign-plus 覆盖承担整站框架的站点级组件（站点导航 / 页脚 / Cookie 合规提示）与配套组合式函数，含单文件 HTML 直接渲染的加载清单。各 skill 互补，可按需安装。
 
 安装后，skill 会自动注入到支持的 AI 编码工具。
 
@@ -40,7 +40,7 @@ pnpx skills experimental_install
 | [opendesign-components](#opendesign-components) | `@opensig/opendesign` | 48 个 Vue 3 UI 组件 | [SKILL.md](skills/opendesign-components/SKILL.md) | [CHANGELOG.md](skills/opendesign-components/CHANGELOG.md) |
 | [opendesign-scripts](#opendesign-scripts) | `@opensig/open-scripts` | 5 个 CLI 构建命令 | [SKILL.md](skills/opendesign-scripts/SKILL.md) | [CHANGELOG.md](skills/opendesign-scripts/CHANGELOG.md) |
 | [opendesign-tokens](#opendesign-tokens) | `@opensig/opendesign-token` | 3 套主题的设计令牌体系 | [SKILL.md](skills/opendesign-tokens/SKILL.md) | [CHANGELOG.md](skills/opendesign-tokens/CHANGELOG.md) |
-| [opendesign-design](#opendesign-design) | Pixso MCP（无 npm 包） | 27 个组件设计规范 + 7 楼层模板 + 536 变体 + 187 图标 | [SKILL.md](skills/opendesign-design/SKILL.md) | [CHANGELOG.md](skills/opendesign-design/CHANGELOG.md) |
+| [opendesign-design](#opendesign-design) | 无 npm 包 | 27 个组件设计规范 + 7 楼层模板 + 536 变体 + 187 图标 | [SKILL.md](skills/opendesign-design/SKILL.md) | [CHANGELOG.md](skills/opendesign-design/CHANGELOG.md) |
 | [opendesign-codegen](#opendesign-codegen) | `@opensig/opendesign` + `@opensig/opendesign-token` | 设计意图直出合规 Vue+OpenDesign 代码（约束 + SFC 模板 + 示例） | [SKILL.md](skills/opendesign-codegen/SKILL.md) | [CHANGELOG.md](skills/opendesign-codegen/CHANGELOG.md) |
 | [opendesign-plus](#opendesign-plus) | `@opendesign-plus/components` + `@opendesign-plus/composables` | 10 个站点级组件（站点导航 / 页脚 / Cookie 提示 / 导航工具项 / 全局配置）+ 4 组组合式函数 + 单文件 UMD 加载清单 | [SKILL.md](skills/opendesign-plus/SKILL.md) | [CHANGELOG.md](skills/opendesign-plus/CHANGELOG.md) |
 
@@ -233,14 +233,14 @@ skills/opendesign-tokens/
 
 ## opendesign-design
 
-**用途**：在 Pixso 中通过 MCP 工具生产符合 OpenDesign 规范的设计稿。当 AI 需要在 Pixso 画布上创建/编辑 UI 组件、搭建页面框架、调用 Symbol 组件库或读取设计变量时加载此 skill。**本 skill 仅生产 Pixso 设计稿，不输出代码**。
+**用途**：生成符合 OpenDesign 设计规范的 HTML 页面（设计原型）。当需要生成 HTML 设计原型（按钮、输入框、卡片、导航等 UI 组件）、应用设计规范（栅格/颜色/字号/间距/圆角）、搭建页面框架时加载此 skill。产出使用 `--o-*` 语义 Token、遵循 opendesign-codegen 工程标准，可直接作为设计原型或进一步转译为 Vue SFC 生产代码。
 
 **适用场景**：
-- 在 Pixso 中创建按钮、输入框、卡片、导航等 UI 组件
-- 应用栅格 / 颜色 / 字号 / 间距 / 圆角等设计规范
-- 调用 OpenDesign 的 Pixso Symbol 组件库（按 componentKey 实例化）
-- 读取并应用设计变量（Tokens）到画布元素
-- 含图标场景下采用两阶段生成（`code_to_design` + `create_instance`）
+- 生成符合 OpenDesign 规范的按钮、输入框、卡片、导航等 UI 组件与整页 HTML 设计原型
+- 应用栅格 / 颜色 / 字号 / 间距 / 圆角等设计规范（PC/MB 双断点变量映射硬约束）
+- 按楼层模板搭建页面框架（导航 / Banner / 卡片栅格 / 页脚等 7 个楼层模板）
+- 产出物与 opendesign-codegen 共用 `--o-*` Token 体系，可转译为 Vue SFC 生产代码
+- 含图标场景直接使用内置 SVG 图标资源
 
 **覆盖范围**：
 - **27 个组件设计规范**：OAnchor / OBanner / OBreadcrumb / OButton / OCard / OCarousel / OCheckbox / ODataTable / ODialog / ODivider / ODropdown / OInput / OLink / OLoading / OMenu / OMessage / ONavigation / OPagination / ORadio / OScrollbar / OSearch / OSelect / OStep / OSwitch / OTab / OTag / OToggle
@@ -311,7 +311,7 @@ skills/opendesign-design/
 
 **与其他 skill 的关系**：
 - 取值看 `opendesign-tokens`，组件 API 看 `opendesign-components`，本 skill 负责把两者 + 工程规范合成「设计意图 → 合规 Vue 代码」的一步直出
-- 与 `opendesign-design`（产 Pixso 设计稿）互补：本 skill 产代码，不产 Pixso
+- 与 `opendesign-design`（产 HTML 设计原型）互补：本 skill 直出 Vue 生产代码；两者共用 `--o-*` Token 体系，HTML 原型可顺畅转译为 Vue SFC
 
 **目录结构**：
 ```
@@ -374,10 +374,10 @@ skills/opendesign-plus/
 ## Skill 之间的关系
 
 ```
-   ┌── 设计阶段（Pixso 画布） ──┐         ┌────── 开发阶段（Vue 代码） ──────┐
+   ┌── 设计阶段（HTML 原型） ───┐         ┌────── 开发阶段（Vue 代码） ──────┐
    │                          │         │                                │
    │   opendesign-design      │         │   opendesign-tokens   opendesign-scripts
-   │   (Pixso 设计稿生产)      │ ──映射──▶│   (CSS 变量)          (CLI 构建工具)
+   │   (HTML 设计原型生产)     │ ──转译──▶│   (CSS 变量)          (CLI 构建工具)
    │                          │         │       │                    │
    └──────────────────────────┘         │       │ 提供主题变量         │ gen:icon / build
                                         │       ▼                    ▼
@@ -408,9 +408,9 @@ skills/opendesign-plus/
 6. 如有自定义图标，使用 `gen:icon`（参考 **opendesign-scripts**）
 
 **B. 设计稿生产（设计侧）**：
-1. 在 Pixso 中打开工作文件，启用 Pixso MCP
-2. 按 **opendesign-design** 中的两阶段策略生成页面（`code_to_design` 结构 + `create_instance` 组件）
-3. 通过 WebFetch 拉取最新 token / 栅格数据并应用到画布
+1. 加载 **opendesign-design**，起手式读取 `global/hard-constraints.md` 锁定断点与取值白名单
+2. 确认页面需求单与楼层工单后，按组件设计规范生成 HTML 设计原型（`--o-*` 语义 Token）
+3. 通过 WebFetch 拉取最新 token / 栅格数据应用到生成的 HTML；需要图标时读取内置 SVG 资源
 
 ---
 
