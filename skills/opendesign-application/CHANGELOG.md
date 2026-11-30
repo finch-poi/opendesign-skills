@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-11-28
+
+### 修正
+- 「与同级 skill 的边界」路由表中 opendesign-design 一行的查项由「Pixso 设计稿生产规范」修正为「HTML 页面生产规范」——该 skill 当前定位是生成符合 OpenDesign 规范的 HTML 页面（`--o-*` Token、可转译 Vue SFC），旧表述会让读者误以为其交付物是 Pixso 设计稿。
+- `SKILL.md` frontmatter `last_update` → 2026-11-28。
+
+---
+
 ## 2026-11-27
 
 ### 更新
