@@ -1,7 +1,7 @@
 ---
 name: opendesign-design
 description: OpenDesign HTML 页面生产指南。当需要生成符合 OpenDesign 设计规范的 HTML 页面（按钮、输入框、卡片、导航等 UI 组件）、应用设计规范（栅格/颜色/字号/间距/圆角）、搭建页面框架时使用此 skill。包含 PC/MB 双断点的变量映射硬约束（字号/行高/间距/栅格/图标尺寸的合法取值白名单），覆盖 27 个组件设计规范。生成的 HTML 遵循 opendesign-codegen 工程规范（--o-* 语义 Token、OpenDesign 组件命名、BEM、响应式 Token），可直接作为设计原型或进一步转译为 Vue SFC 生产代码。
-last_update: 2026-11-27
+last_update: 2026-12-07
 ---
 
 # Design Skill · HTML 页面生成指南
@@ -66,6 +66,19 @@ last_update: 2026-11-27
 | [OSearch](components/search.md) | 搜索框 | | |
 
 > 📌 **卡内数据统计栏（stats-bar）**：卡片内出现浏览量 / 点赞 / 评论 / 收藏 / 评分等统计数据行时，一律按 [OCard 规则 7](components/card.md) 的 `.stats-bar` 规格落地（`tip1` 14px / `--o-color-info3` / 图标间距 8px / 统计项间距 16px / 无评分居左 · 含评分时评分居左、其余居右），该规格已列入 [hard-constraints.md §1.3](global/hard-constraints.md) 组合规则——禁止为统计数据自创类名、字号或对齐方式。
+
+> 🧭 **场景 → 组件速查（选型第一步，先查场景再读组件）**：楼层工单选型前，先按内容场景反查本表得到候选组件，再进该组件 `components/{name}.md` 核对适用场景与变体；本表未覆盖的场景，逐个组件按其「适用场景」节反查，两处都对不上时按「规范未覆盖时的分级处理」向用户提出：
+
+| 内容场景 | 组件 | 判别要点 |
+|---|---|---|
+| 筛选 / 过滤（可多选的过滤选项组） | [OToggle](components/toggle.md) | 承载筛选交互的过滤选择控件（「筛选条件」是其适用场景首条）；已选条件的标签展示用 OTag |
+| 单一维度的互斥筛选（排序方式、时间范围） | [ORadio](components/radio.md) | 同组互斥单选；可多选的过滤用 OToggle |
+| 状态 / 信息标注（状态标记、版本号、类型标识、已选条件标签） | [OTag](components/tag.md) | 展示型标注，不承载切换交互 |
+| 页内导航切换（同页内容模块切换、工具栏选项组） | [OTab](components/tab.md) | 同页内容切换；跨页跳转用导航链接，单次操作用 OButton |
+| 操作触发（提交、确认、行内轻量操作） | [OButton](components/button.md) | solid / outline / text 按主次排列（hard-constraints §1.1） |
+| 二元开关（设置项启停、功能开关） | [OSwitch](components/switch.md) | 单项二态切换；多选过滤用 OToggle、单选用 ORadio |
+| 表单多选 / 列表批量选择 | [OCheckbox](components/checkbox.md) | 多选组合；二元状态快速切换用 OSwitch |
+| 全局搜索入口（顶部搜索栏、站点搜索） | [OSearch](components/search.md) | 专用搜索输入控件；普通文本输入用 OInput |
 
 ## 图标处理规范（核心约束）
 
@@ -223,7 +236,8 @@ floors:
 
 ```
 # ========== 楼层工单：[楼层名称] ==========
-components:                  # AI 选型，用户可增删
+components:                  # AI 选型，用户可增删；先按「场景 → 组件速查」反查场景映射、
+                             # 再进 components/{name}.md 核对适用场景（见下方选型门禁）
   - OCard（封面卡片，vertical）
   - OButton（solid + outline）
   - OTag（分类标签）
@@ -235,6 +249,8 @@ acceptance:                  # 可选：本层验收点，叠加在第六步自�
 
 确认 / 补充后我将读取对应规范并生成本楼层。
 ```
+
+> 🧭 **组件选型门禁（选型与实现是两道独立检查，选型错则实现全错）**：填写 `components` 栏前，逐个组件先按 [组件索引](#组件索引) 的「场景 → 组件速查」判定内容场景，再进该组件 `components/{name}.md` 核对适用场景与变体；场景与组件适用场景对不上就换组件或停下询问用户，**禁止用 A 组件的形态自造 B 场景的控件**——筛选是典型反例：领域 / 内容筛选属「筛选条件」场景、速查表指向 OToggle，用 OTag 形态自造筛选胶囊属选型错误，实现再合规也不合规。
 
 > ⚠️ **内容素材是用户素材：缺失时停下向用户索要，禁止编造**——导航菜单项、页脚链接、卡片标题 / 描述、Banner 文案均同（第零步「站点框架基准」抓取到的线上结构除外）。本条是「禁止凭空编造导航项」在全部楼层内容上的泛化。
 >
